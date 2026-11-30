@@ -10,10 +10,11 @@ import { plainText } from '../../utils/richText'
 const normalizeText = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 describe('Career', () => {
-  it('(주)차트연구소 경력이 렌더링된다', () => {
+  it('(주)차트연구소의 회사명과 근무 기간을 표시한다', () => {
     render(<Career />)
 
     expect(screen.getByRole('heading', { level: 3, name: '(주)차트연구소' })).toBeInTheDocument()
+    expect(screen.getByText('2026.02.09 ~ 2026.12.23')).toBeInTheDocument()
   })
 
   it('(주)픽넘버를 경력에 표시하지 않는다', () => {
@@ -270,6 +271,14 @@ describe('getTotalCareer', () => {
   it('차트연구소 입사 전에는 1개월 미만을 반환한다', () => {
     vi.setSystemTime(new Date(2026, 1, 8))
     expect(getTotalCareer()).toBe('1개월 미만')
+  })
+
+  it('종료일 이후에도 2026년 12월 23일까지의 경력만 합산한다', () => {
+    expect(careers[0].end).toEqual(new Date(2026, 11, 23))
+    vi.setSystemTime(new Date(2026, 11, 23))
+    expect(getTotalCareer()).toBe('10개월')
+    vi.setSystemTime(new Date(2027, 1, 9))
+    expect(getTotalCareer()).toBe('10개월')
   })
 
   it('총 경력 계산 대상에는 차트연구소만 포함한다', () => {
