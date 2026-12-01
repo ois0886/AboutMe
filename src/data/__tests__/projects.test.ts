@@ -237,7 +237,9 @@ describe('projects 데이터 무결성', () => {
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
     const contacts = resumeDocument.querySelector('.contact-section')!
 
-    expect(contacts.textContent).not.toMatch(/Phone|Birth|010-5905-9620|1996\.06/)
+    expect(contacts.textContent).not.toMatch(/Phone|Birth|1996\.06/)
+    expect(contacts.textContent)
+      .not.toMatch(/(?<!\d)(?:010|(?:\+82|0082)[\s().-]*10)[\s().-]*\d{4}[\s().-]*\d{4}(?!\d)/)
     expect(contacts.querySelector('a[href^="tel:"]')).toBeNull()
     expect(resumeDocument.querySelector('.contact-section a[href*="superohinsung.tistory.com"]'))
       .not.toBeNull()
