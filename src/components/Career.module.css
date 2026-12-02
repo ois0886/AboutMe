@@ -62,22 +62,10 @@
   font-size: 0.875rem;
 }
 
-.workSections {
-  display: grid;
-  gap: 24px;
-  max-width: var(--reading-width);
-}
-
-.workTitle {
-  margin-bottom: 8px;
-  color: var(--color-text);
-  font-size: 1.125rem;
-  font-weight: 650;
-}
-
 .tasks {
   display: grid;
-  gap: 8px;
+  gap: 20px;
+  max-width: var(--reading-width);
 }
 
 .task {
@@ -152,7 +140,7 @@
     padding-top: 0;
   }
 
-  .workSections {
-    gap: 20px;
+  .tasks {
+    gap: 18px;
   }
 }

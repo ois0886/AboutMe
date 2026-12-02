@@ -23,35 +23,44 @@ describe('Career', () => {
     expect(screen.queryByRole('article', { name: '(주)픽넘버' })).not.toBeInTheDocument()
   })
 
-  it('웹과 이력서에 같은 부서, 주요업무와 업무별 기여를 표시한다', () => {
+  it('웹과 이력서에 같은 부서, 주요업무와 경력 요약을 표시한다', () => {
     render(<Career />)
 
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
-    const article = screen.getByRole('article', { name: '(주)차트연구소' })
-    const resumeCareer = resumeDocument.querySelector('[data-career-id="chartlab"]')!
-    const readWorkSections = (root: ParentNode) =>
-      Array.from(root.querySelectorAll('[data-career-section]'), (section) => ({
-        id: section.getAttribute('data-career-section'),
-        title: section.querySelector('h4')?.textContent,
-        items: Array.from(section.querySelectorAll('li'), (item) => normalizeText(item.textContent ?? '')),
-      }))
+    const resumeTasks = Array.from(
+      resumeDocument.querySelectorAll('[data-career-id="chartlab"] > ul > li'),
+    ).map((item) => normalizeText(item.textContent ?? ''))
 
-    const source = careers[0].sections.map(({ id, title, items }) => ({
-      id, title, items: items.map(plainText),
-    }))
-    expect(readWorkSections(article)).toEqual(source)
-    expect(readWorkSections(resumeCareer)).toEqual(source)
-
+    const chartlab = within(screen.getByRole('article', { name: '(주)차트연구소' }))
+    const webTasks = chartlab.getAllByRole('listitem')
+      .map((item) => normalizeText(item.textContent ?? ''))
+    const facts = [
+      ['LS증권', '키패드 결과 전달', '숫자 파싱', '연속 편집값 누락', '소수점/음수', '이동평균선', '분석도구'],
+      ['EasyChart', '기존 차트 엔진', 'ViewModel', 'LiveData', '편집 상태', '초기화', '재진입'],
+      ['MarketMap', '설정 화면', '깊이 전환', '편집값', '로딩 이벤트', '사용자 변경', '엔진 속성'],
+      ['React', 'Vite', 'SCSS', '홈페이지', 'Sanity', '공지 조회와 검색', 'Google Apps Script', '첨부파일 문의 접수'],
+    ]
+    expect(careers[0].summary).toHaveLength(4)
+    expect(webTasks).toEqual(careers[0].summary?.map(plainText))
+    expect(resumeTasks).toEqual(webTasks)
+    facts.forEach((keywords, index) => {
+      keywords.forEach((keyword) => {
+        expect(resumeTasks[index]).toContain(keyword)
+      })
+      expect(resumeTasks[index]).not.toMatch(/[.!?]$/u)
+    })
     const role = `${careers[0].role} | ${careers[0].location}`
-    const chartlab = within(article)
     expect(chartlab.getByText(role)).toBeInTheDocument()
-    expect(resumeCareer.querySelector('.meta')?.textContent).toBe(role)
+    expect(resumeDocument.querySelector('[data-career-id="chartlab"] > .meta')?.textContent).toBe(role)
     expect(role).toBe('Android Developer | 모바일개발부서 | 연구원/정규직 | 서울시 강서구')
     const primaryDuty = '주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원'
     expect(chartlab.getByText(primaryDuty)).toBeInTheDocument()
-    expect(resumeCareer.querySelector('.subhead')?.textContent).toBe(primaryDuty)
-    expect(resumeCareer.textContent).not.toMatch(/조회 61종|실시간 21종|Script API 구현|Script API 개발|3분할 API 구현|차트 엔진 개발|Java 변환|함수 호환 작업/)
+    expect(resumeDocument.querySelector('[data-career-id="chartlab"] > .subhead')?.textContent).toBe(primaryDuty)
+
+    for (const tasks of [careers[0].tasks, resumeTasks]) {
+      expect(tasks.join(' ')).not.toMatch(/조회 61종|실시간 21종|Script API 구현|Script API 개발|3분할 API 구현|차트 엔진 개발|Java 변환|함수 호환 작업/)
+    }
   })
 
   it('문서용 상세 기여에는 Alert UI와 제공된 Script API의 사용 문서를 구분해 보관한다', () => {
@@ -68,29 +77,23 @@ describe('Career', () => {
     expect(documentation).not.toMatch(/Script API 구현|Script API 개발|Java 변환|함수 호환 작업|샘플 앱 개발/)
   })
 
-  it('웹과 이력서에서 알러트 화면 작업의 범위를 표시한다', () => {
+  it('웹과 이력서 요약에서 Alert UI를 제외하고 제공받은 API의 구현으로 서술하지 않는다', () => {
     render(<Career />)
 
-    expect(screen.getByRole('heading', { name: '알러트 감시 그리드 및 알람 관리 화면 개발' })).toBeInTheDocument()
-    expect(readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')).toContain('알러트 감시 그리드 및 알람 관리 화면 개발')
+    expect(screen.queryByText(/Alert.*감시설정 화면.*그리드 UI.*롱클릭.*오류/)).not.toBeInTheDocument()
+    expect(readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')).not.toMatch(/Alert.*감시설정 화면/)
     expect(screen.queryByText(/Script API 구현|API 개발|3분할 API 구현|차트 엔진 개발/)).not.toBeInTheDocument()
     expect(screen.queryByText(/삼성증권.*PPT/)).not.toBeInTheDocument()
     expect(readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')).not.toMatch(/삼성증권.*PPT/)
   })
 
-  it('차트연구소는 웹에 Android 업무 네 섹션과 홈페이지 개발 이력을 표시한다', () => {
+  it('차트연구소는 웹에 핵심 기여 네 항목만 표시하고 문서용 상세 설명은 노출하지 않는다', () => {
     render(<Career />)
 
     const article = screen.getByRole('article', { name: '(주)차트연구소' })
     const chartlab = within(article)
-    expect(chartlab.getAllByRole('heading', { level: 4 }).map((heading) => heading.textContent)).toEqual([
-      'LS증권 투혼 차트 라이브러리 유지보수',
-      'EasyChart 간편 차트 및 지표 설정 화면 개발',
-      '알러트 감시 그리드 및 알람 관리 화면 개발',
-      'MarketMap 표시 설정 화면 개발',
-      '자사 홈페이지',
-    ])
-    expect(chartlab.getAllByRole('listitem')).toHaveLength(12)
+    expect(chartlab.getAllByRole('listitem')).toHaveLength(4)
+    expect(chartlab.getByText(/ViewModel과 LiveData.*편집 상태/)).toBeInTheDocument()
     expect(chartlab.getByText(/Sanity.*공지 조회와 검색.*Google Apps Script.*첨부파일 문의 접수/)).toBeInTheDocument()
     for (const task of careers[0].tasks) {
       expect(screen.queryByText(task)).not.toBeInTheDocument()
@@ -109,7 +112,7 @@ describe('Career', () => {
     const careerSection = careerItem?.closest('section')
     const totalCareerElement = careerSection?.querySelector('.section-heading .right-meta')
     const asOf = totalCareerElement?.getAttribute('data-career-as-of')
-    expect(asOf).toBe('2027-01-11')
+    expect(asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     vi.useFakeTimers()
     try {
       // 기준일의 근무를 포함해 다음 날 0시의 웹 자동 계산과 비교한다.
@@ -274,8 +277,10 @@ describe('getTotalCareer', () => {
     expect(getTotalCareer()).toBe('1개월 미만')
   })
 
-  it('2027년 1월 11일 이후에는 퇴사 예정일까지의 경력 11개월만 계산한다', () => {
+  it('2027년 1월 11일까지 합산한 총 경력을 11개월로 계산한다', () => {
     expect(careers[0].end).toEqual(new Date(2027, 0, 11))
+    vi.setSystemTime(new Date(2026, 11, 8))
+    expect(getTotalCareer()).toBe('9개월')
     vi.setSystemTime(new Date(2027, 0, 8))
     expect(getTotalCareer()).toBe('10개월')
     vi.setSystemTime(new Date(2027, 0, 11))
