@@ -25,11 +25,18 @@ function Career() {
                 </div>
                 <span className={styles.period}>{career.periodLabel}</span>
               </div>
-              <ul className={styles.tasks}>
-                {(career.summary ?? career.tasks).map((task) => (
-                  <li key={plainText(task)} className={styles.task}>{renderRichText(task, styles.emphasis)}</li>
+              <div className={styles.workSections}>
+                {career.sections.map(({ id, title, items }) => (
+                  <div key={id} data-career-section={id}>
+                    <h4 className={styles.workTitle}>{title}</h4>
+                    <ul className={styles.tasks}>
+                      {items.map((task) => (
+                        <li key={plainText(task)} className={styles.task}>{renderRichText(task, styles.emphasis)}</li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
               {career.links && career.links.length > 0 && (
                 <div className={styles.links}>
                   {career.links.map((link) => (

@@ -23,43 +23,35 @@ describe('Career', () => {
     expect(screen.queryByRole('article', { name: '(주)픽넘버' })).not.toBeInTheDocument()
   })
 
-  it('웹과 이력서에 같은 부서, 주요업무와 경력 요약을 표시한다', () => {
+  it('웹과 이력서에 같은 부서, 주요업무와 업무별 기여를 표시한다', () => {
     render(<Career />)
 
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
-    const resumeTasks = Array.from(
-      resumeDocument.querySelectorAll('[data-career-id="chartlab"] > ul > li'),
-    ).map((item) => normalizeText(item.textContent ?? ''))
+    const article = screen.getByRole('article', { name: '(주)차트연구소' })
+    const resumeCareer = resumeDocument.querySelector('[data-career-id="chartlab"]')!
+    const readWorkSections = (root: ParentNode) =>
+      Array.from(root.querySelectorAll('[data-career-section]'), (section) => ({
+        id: section.getAttribute('data-career-section'),
+        title: section.querySelector('h4')?.textContent,
+        items: Array.from(section.querySelectorAll('li'), (item) => normalizeText(item.textContent ?? '')),
+      }))
 
-    const chartlab = within(screen.getByRole('article', { name: '(주)차트연구소' }))
-    const webTasks = chartlab.getAllByRole('listitem')
-      .map((item) => normalizeText(item.textContent ?? ''))
-    const facts = [
-      ['Kotlin', 'EasyChart', '지표 설정', 'MarketMap', '알러트 감시 그리드', '알람 관리'],
-      ['LS증권 투혼', '지표 입력 및 저장 오류 수정', '차트 설정 옵션', '수치조회 UI'],
-      ['React', 'Vite', 'SCSS', '홈페이지', 'Sanity', '공지 조회와 검색', 'Google Apps Script', '첨부파일 문의 접수'],
-    ]
-    expect(careers[0].summary).toHaveLength(3)
-    expect(webTasks).toEqual(careers[0].summary?.map(plainText))
-    expect(resumeTasks).toEqual(webTasks)
-    facts.forEach((keywords, index) => {
-      keywords.forEach((keyword) => {
-        expect(resumeTasks[index]).toContain(keyword)
-      })
-      expect(resumeTasks[index]).not.toMatch(/[.!?]$/u)
-    })
+    const source = careers[0].sections.map(({ id, title, items }) => ({
+      id, title, items: items.map(plainText),
+    }))
+    expect(readWorkSections(article)).toEqual(source)
+    expect(readWorkSections(resumeCareer)).toEqual(source)
+
     const role = `${careers[0].role} | ${careers[0].location}`
+    const chartlab = within(article)
     expect(chartlab.getByText(role)).toBeInTheDocument()
-    expect(resumeDocument.querySelector('[data-career-id="chartlab"] > .meta')?.textContent).toBe(role)
+    expect(resumeCareer.querySelector('.meta')?.textContent).toBe(role)
     expect(role).toBe('Android Developer | 모바일개발부서 | 연구원/정규직 | 서울시 강서구')
     const primaryDuty = '주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원'
     expect(chartlab.getByText(primaryDuty)).toBeInTheDocument()
-    expect(resumeDocument.querySelector('[data-career-id="chartlab"] > .subhead')?.textContent).toBe(primaryDuty)
-
-    for (const tasks of [careers[0].tasks, resumeTasks]) {
-      expect(tasks.join(' ')).not.toMatch(/조회 61종|실시간 21종|Script API 구현|Script API 개발|3분할 API 구현|차트 엔진 개발|Java 변환|함수 호환 작업/)
-    }
+    expect(resumeCareer.querySelector('.subhead')?.textContent).toBe(primaryDuty)
+    expect(resumeCareer.textContent).not.toMatch(/조회 61종|실시간 21종|Script API 구현|Script API 개발|3분할 API 구현|차트 엔진 개발|Java 변환|함수 호환 작업/)
   })
 
   it('문서용 상세 기여에는 Alert UI와 제공된 Script API의 사용 문서를 구분해 보관한다', () => {
@@ -76,23 +68,29 @@ describe('Career', () => {
     expect(documentation).not.toMatch(/Script API 구현|Script API 개발|Java 변환|함수 호환 작업|샘플 앱 개발/)
   })
 
-  it('웹과 이력서 요약에서 알러트 화면 작업의 범위를 구체적으로 표시한다', () => {
+  it('웹과 이력서에서 알러트 화면 작업의 범위를 표시한다', () => {
     render(<Career />)
 
-    expect(screen.getByText(/알러트 감시 그리드와 알람 관리 화면 구현/)).toBeInTheDocument()
-    expect(readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')).toContain('알러트 감시 그리드와 알람 관리 화면 구현')
+    expect(screen.getByRole('heading', { name: '알러트 감시 그리드 및 알람 관리 화면 개발' })).toBeInTheDocument()
+    expect(readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')).toContain('알러트 감시 그리드 및 알람 관리 화면 개발')
     expect(screen.queryByText(/Script API 구현|API 개발|3분할 API 구현|차트 엔진 개발/)).not.toBeInTheDocument()
     expect(screen.queryByText(/삼성증권.*PPT/)).not.toBeInTheDocument()
     expect(readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')).not.toMatch(/삼성증권.*PPT/)
   })
 
-  it('차트연구소는 웹에 Android 요약 두 항목과 홈페이지 개발 이력을 표시한다', () => {
+  it('차트연구소는 웹에 Android 업무 네 섹션과 홈페이지 개발 이력을 표시한다', () => {
     render(<Career />)
 
     const article = screen.getByRole('article', { name: '(주)차트연구소' })
     const chartlab = within(article)
-    expect(chartlab.getAllByRole('listitem')).toHaveLength(3)
-    expect(chartlab.getByText(/EasyChart.*MarketMap/)).toBeInTheDocument()
+    expect(chartlab.getAllByRole('heading', { level: 4 }).map((heading) => heading.textContent)).toEqual([
+      'LS증권 투혼 차트 라이브러리 유지보수',
+      'EasyChart 간편 차트 및 지표 설정 화면 개발',
+      '알러트 감시 그리드 및 알람 관리 화면 개발',
+      'MarketMap 표시 설정 화면 개발',
+      '자사 홈페이지',
+    ])
+    expect(chartlab.getAllByRole('listitem')).toHaveLength(12)
     expect(chartlab.getByText(/Sanity.*공지 조회와 검색.*Google Apps Script.*첨부파일 문의 접수/)).toBeInTheDocument()
     for (const task of careers[0].tasks) {
       expect(screen.queryByText(task)).not.toBeInTheDocument()
