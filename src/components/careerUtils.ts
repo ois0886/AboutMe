@@ -28,9 +28,9 @@ export const careers: CareerEntry[] = [
     role: 'Android Developer | 모바일개발부서 | 연구원/정규직',
     location: '서울시 강서구',
     primaryDuty: '주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원',
-    periodLabel: '2026.02.09 ~ 2027.01.04 (예정)',
+    periodLabel: '2026.02.09 ~ 2027.01.11 (예정)',
     start: new Date(2026, 1, 9),
-    end: new Date(2027, 0, 4),
+    end: new Date(2027, 0, 11),
     summary: [
       rich(strong('Kotlin 기반 Android UI 개발'), ' — EasyChart 메인 화면과 지표 설정, MarketMap 표시 설정, 알러트 감시 그리드와 알람 관리 화면 구현'),
       rich(strong('LS증권 투혼 차트 라이브러리 유지보수'), ' — 지표 입력 및 저장 오류 수정, 차트 설정 옵션 추가와 수치조회 UI 개선'),
