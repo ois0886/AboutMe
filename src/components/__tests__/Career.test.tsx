@@ -14,7 +14,7 @@ describe('Career', () => {
     render(<Career />)
 
     expect(screen.getByRole('heading', { level: 3, name: '(주)차트연구소' })).toBeInTheDocument()
-    expect(screen.getByText('2026.02.09 ~ 2026.12.30 (예정)')).toBeInTheDocument()
+    expect(screen.getByText('2026.02.09 ~ 2026.12.30')).toBeInTheDocument()
   })
 
   it('(주)픽넘버를 경력에 표시하지 않는다', () => {
@@ -108,8 +108,7 @@ describe('Career', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
     const careerItem = resumeDocument.querySelector('[data-career-id="chartlab"]')
-    expect(careerItem?.querySelector('.row-title .right-meta')?.textContent)
-      .toBe(careers[0].periodLabel.replace(/ \(예정\)$/, ''))
+    expect(careerItem?.querySelector('.row-title .right-meta')?.textContent).toBe(careers[0].periodLabel)
     const careerSection = careerItem?.closest('section')
     const totalCareerElement = careerSection?.querySelector('.section-heading .right-meta')
     const asOf = totalCareerElement?.getAttribute('data-career-as-of')

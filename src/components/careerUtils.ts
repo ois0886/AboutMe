@@ -28,7 +28,7 @@ export const careers: CareerEntry[] = [
     role: 'Android Developer | 모바일개발부서 | 연구원/정규직',
     location: '서울시 강서구',
     primaryDuty: '주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원',
-    periodLabel: '2026.02.09 ~ 2026.12.30 (예정)',
+    periodLabel: '2026.02.09 ~ 2026.12.30',
     start: new Date(2026, 1, 9),
     end: new Date(2026, 11, 30),
     summary: [
