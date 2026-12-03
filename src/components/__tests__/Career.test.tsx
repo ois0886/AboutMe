@@ -14,7 +14,7 @@ describe('Career', () => {
     render(<Career />)
 
     expect(screen.getByRole('heading', { level: 3, name: '(주)차트연구소' })).toBeInTheDocument()
-    expect(screen.getByText('2026.02.09 ~ 2027.01.11 (예정)')).toBeInTheDocument()
+    expect(screen.getByText('2026.02.09 ~ 2026.12.30 (예정)')).toBeInTheDocument()
   })
 
   it('(주)픽넘버를 경력에 표시하지 않는다', () => {
@@ -112,7 +112,7 @@ describe('Career', () => {
     const careerSection = careerItem?.closest('section')
     const totalCareerElement = careerSection?.querySelector('.section-heading .right-meta')
     const asOf = totalCareerElement?.getAttribute('data-career-as-of')
-    expect(asOf).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(new Date(`${asOf}T00:00:00`)).toEqual(careers[0].end)
     vi.useFakeTimers()
     try {
       // 기준일의 근무를 포함해 다음 날 0시의 웹 자동 계산과 비교한다.
@@ -277,16 +277,16 @@ describe('getTotalCareer', () => {
     expect(getTotalCareer()).toBe('1개월 미만')
   })
 
-  it('2027년 1월 11일까지 합산한 총 경력을 11개월로 계산한다', () => {
-    expect(careers[0].end).toEqual(new Date(2027, 0, 11))
+  it('2026년 12월 30일까지 합산한 총 경력을 10개월로 계산한다', () => {
+    expect(careers[0].end).toEqual(new Date(2026, 11, 30))
     vi.setSystemTime(new Date(2026, 11, 8))
     expect(getTotalCareer()).toBe('9개월')
-    vi.setSystemTime(new Date(2027, 0, 8))
+    vi.setSystemTime(new Date(2026, 11, 9))
     expect(getTotalCareer()).toBe('10개월')
-    vi.setSystemTime(new Date(2027, 0, 11))
-    expect(getTotalCareer()).toBe('11개월')
-    vi.setSystemTime(new Date(2027, 1, 9))
-    expect(getTotalCareer()).toBe('11개월')
+    vi.setSystemTime(new Date(2026, 11, 31))
+    expect(getTotalCareer()).toBe('10개월')
+    vi.setSystemTime(new Date(2027, 0, 9))
+    expect(getTotalCareer()).toBe('10개월')
   })
 
   it('총 경력 계산 대상에는 차트연구소만 포함한다', () => {
