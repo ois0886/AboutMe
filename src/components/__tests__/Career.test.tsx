@@ -108,7 +108,8 @@ describe('Career', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
     const careerItem = resumeDocument.querySelector('[data-career-id="chartlab"]')
-    expect(careerItem?.querySelector('.row-title .right-meta')?.textContent).toBe(careers[0].periodLabel)
+    expect(careerItem?.querySelector('.row-title .right-meta')?.textContent)
+      .toBe(careers[0].periodLabel.replace(/ \(예정\)$/, ''))
     const careerSection = careerItem?.closest('section')
     const totalCareerElement = careerSection?.querySelector('.section-heading .right-meta')
     const asOf = totalCareerElement?.getAttribute('data-career-as-of')
@@ -120,7 +121,7 @@ describe('Career', () => {
       nextDay.setDate(nextDay.getDate() + 1)
       vi.setSystemTime(nextDay)
       expect(totalCareerElement?.textContent)
-        .toBe(`총 경력 ${getTotalCareer([careers[0]])} (예정 기간 기준)`)
+        .toBe(`총 경력 ${getTotalCareer([careers[0]])}`)
     } finally {
       vi.useRealTimers()
     }
