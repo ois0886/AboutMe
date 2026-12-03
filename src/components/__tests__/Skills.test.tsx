@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
-import projects from '../../data/projects'
 import homeContent from '../../test/home-preserved-content.json'
 import Skills from '../Skills'
 
@@ -17,29 +16,34 @@ describe('Skills', () => {
       .toEqual(expected.emphasis)
   })
 
-  it('이력서는 기술 목록을 다섯 분류의 일반 텍스트로 표시하고 추가 기술은 웹에도 반영한다', () => {
+  it('이력서는 웹의 Skills 분류 순서와 주요 기술을 간결한 일반 텍스트로 표시한다', () => {
+    render(<Skills />)
+
     const resumeDocument = new DOMParser().parseFromString(
       readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8'),
       'text/html',
     )
     const groups = Array.from(resumeDocument.querySelectorAll('.skill-group'))
+    const webHeadings = screen.getAllByRole('heading', { level: 3 })
     expect(groups.map((group) => group.querySelector('.skill-category')?.textContent))
-      .toEqual(['Backend', 'Frontend', 'Android', 'AI Agent', 'Etc'])
-    const technologies = (category: string) =>
-      groups.find((group) => group.querySelector('.skill-category')?.textContent === category)!
-        .querySelector('.skill-values')!.textContent!.split(', ')
-    expect(technologies('Frontend')).toEqual(['React', 'TypeScript', 'Vue 3', 'Vite'])
-    expect(technologies('AI Agent')).toEqual([
-      'Codex', 'Claude Code / 작업 분리와 병렬화', '구현', '테스트', '리뷰', '문서화',
-    ])
-    expect(technologies('Etc')).toEqual(['GitHub', 'Jira', 'Figma'])
+      .toEqual(webHeadings.map((heading) => heading.textContent))
     expect(resumeDocument.querySelector('.skill-tag, .skill-tags')).toBeNull()
 
-    const { container } = render(<Skills />)
-    for (const technology of ['React', 'TypeScript', 'Codex', 'Claude Code', 'GitHub', 'Jira']) {
-      expect(container).toHaveTextContent(technology)
+    const sharedTerms = [
+      ['Android', 'Kotlin', 'Jetpack Compose', 'Canvas API', 'Coroutines', '멀티 모듈', 'Maven Central', 'Play Store'],
+      ['Backend', 'Spring Boot', 'REST API', 'MyBatis', '트랜잭션 처리'],
+      ['Frontend', 'React', 'TypeScript', 'Vue 3', 'SCSS', '반응형 웹'],
+      ['AI Agent', 'Codex', 'Claude Code', '리팩터링', '병렬', 'PR과 CI 결과 확인'],
+      ['Communication', 'Android 팀 리드', 'Jira', 'GitHub', '코드 리뷰', 'Android 멘토링'],
+    ]
+    for (const [category, ...terms] of sharedTerms) {
+      const webGroup = screen.getByRole('heading', { name: category }).parentElement!
+      const resumeGroup = groups.find((group) => group.querySelector('.skill-category')?.textContent === category)!
+      for (const term of terms) {
+        expect(webGroup).toHaveTextContent(term)
+        expect(resumeGroup.querySelector('.skill-values')?.textContent).toContain(term)
+      }
     }
-    expect(projects.some((project) => project.links.some((link) => link.label === 'Figma'))).toBe(true)
   })
 
   it('조회와 렌더링 역량을 구분하고 측정값에 근거한 개선율을 표시한다', () => {

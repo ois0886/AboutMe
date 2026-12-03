@@ -6,7 +6,7 @@
     "links": []
   },
   "Skills": {
-    "text": "Skills Backend Java, Spring Boot, MyBatis, MySQL, REST API Frontend React, TypeScript, Vue 3, Vite Android Kotlin, Java, Compose, XML, Coroutines, Flow, MVVM, MVI, 멀티 모듈, Room, Paging 3, JUnit, MockK AI Agent Codex, Claude Code / 작업 분리와 병렬화, 구현, 테스트, 리뷰, 문서화 Etc GitHub, Jira, Figma",
+    "text": "Skills Android Kotlin, Jetpack Compose, Canvas API, Coroutines, Flow, Room, Paging 3, MVVM/MVI, 멀티 모듈, JUnit, Maven Central 라이브러리 및 Play Store 앱 배포 Backend Java, Spring Boot, REST API 설계, MyBatis, MySQL, 트랜잭션 처리 Frontend React, TypeScript, Vue 3, Vite, SCSS, 반응형 웹, 외부 API 연동 AI Agent Codex, Claude Code / 구현, 리팩터링, 테스트, 문서화, 에이전트 병렬 작업, PR과 CI 결과 확인 자동화 Communication Android 팀 리드, Jira와 GitHub로 이슈 공유, 코드 리뷰, API 사용 문서 작성, Android 멘토링",
     "emphasis": [],
     "items": 0,
     "links": []
