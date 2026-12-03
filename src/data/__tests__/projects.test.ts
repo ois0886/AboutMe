@@ -178,13 +178,49 @@ describe('projects 데이터 무결성', () => {
     })
   })
 
-  it('이력서는 프로젝트 섹션과 개별 프로젝트 소개를 제외한다', () => {
+  it('이력서는 한길졸업부터 Didimdol까지 카드 원문과 GitHub 주소를 표시한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
+    const entries = Array.from(resumeDocument.querySelectorAll('.project-section [data-project-id]'))
 
-    expect(resumeDocument.querySelector('.project-section, [data-project-id]')).toBeNull()
-    expect(resumeDocument.body.textContent).not.toMatch(/한길졸업|내눈 키오스크|모리, Mo-Re|Glim/)
-    expect(resumeDocument.querySelector('a[href*="HanGilLab/Android"], a[href$="/Glim"]')).toBeNull()
+    expect(entries.map((entry) => entry.getAttribute('data-project-id'))).toEqual([
+      'hangil', 'naenun-kiosk', 'mo-re', 'glim', 'quiz-cafe', 'dear-my-diary', 'didimdol',
+    ])
+    const leadingHighlights = new Map([
+      ['naenun-kiosk', ['SSAFY 자율 프로젝트 우수상 수상']],
+      ['glim', ['SSAFY 공통 프로젝트 우수상 수상']],
+      ['didimdol', ['(주)PickNumber 산학협력 프로젝트']],
+    ])
+    const ssafyProjects = ['naenun-kiosk', 'mo-re', 'glim']
+    for (const entry of entries) {
+      const project = projects.find(({ id }) => id === entry.getAttribute('data-project-id'))!
+      const highlights = project.cardSummary.achievements.slice(0, 4)
+      const restricted = ['naenun-kiosk', 'mo-re'].includes(project.id)
+      const github = restricted ? undefined : project.links.find(({ url }) =>
+        new URL(url).hostname === 'github.com' && !new URL(url).pathname.startsWith('/user-attachments/'),
+      )
+      const githubLabel = restricted ? '반출 금지' : github?.url
+      expect(entry.querySelector('.row-title h3')?.textContent).toBe(project.title)
+      expect(entry.querySelector('.project-context')?.textContent)
+        .toBe(ssafyProjects.includes(project.id) ? 'SSAFY 프로젝트' : undefined)
+      expect(entry.querySelector('.row-title .right-meta')?.textContent).toBe(project.period)
+      expect(entry.querySelector('.project-description')?.textContent).toBe(project.cardSummary.description)
+      expect(Array.from(entry.children, (child) => child.className)).toEqual(
+        githubLabel
+          ? ['row-title', 'project-description', 'project-link', 'project-achievements']
+          : ['row-title', 'project-description', 'project-achievements'],
+      )
+      expect(Array.from(entry.querySelectorAll('a'), (link) => [link.textContent, link.getAttribute('href')]))
+        .toEqual(github ? [[github.url, github.url]] : [])
+      if (githubLabel) {
+        expect(entry.querySelector('.project-link')?.textContent).toBe(`Github : ${githubLabel}`)
+      }
+      expect(Array.from(entry.querySelectorAll('li'), (item) => item.textContent))
+        .toEqual([...(leadingHighlights.get(project.id) ?? []), ...highlights.map(plainText)])
+      expect(Array.from(entry.querySelectorAll('strong'), (item) => item.textContent)).toEqual(
+        highlights.flatMap((item) => typeof item === 'string' ? [] : item.filter(({ strong }) => strong).map(({ text }) => text)),
+      )
+    }
   })
 
   it('이력서는 병역사항을 제외하고 상단에 웹 포트폴리오 링크를 제공한다', () => {
@@ -196,15 +232,16 @@ describe('projects 데이터 무결성', () => {
       .not.toBeNull()
   })
 
-  it('이력서는 자기소개와 프로젝트를 제외하고 경력부터 연속해서 배치한다', () => {
+  it('이력서는 첫 페이지에 기존 섹션을 배치하고 다음 페이지부터 프로젝트를 배치한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
 
     const pages = Array.from(resumeDocument.querySelectorAll('[data-resume-page]'))
-    expect(pages.map((page) => page.getAttribute('data-resume-page'))).toEqual(['1'])
+    expect(pages.map((page) => page.getAttribute('data-resume-page'))).toEqual(['1', '2'])
     expect(pages.map((page) => Array.from(page.querySelectorAll('h2'), (heading) => heading.textContent)))
       .toEqual([
         ['Career', 'Skills', 'Education', 'Awards', 'Certificates', 'Activity'],
+        ['Projects'],
       ])
     expect(pages[0].querySelector('[data-career-id="chartlab"]')).not.toBeNull()
     expect(resumeDocument.body.textContent).not.toMatch(/Introduction|개발자를 지향합니다|재현 가능한 지식|Compose-Chart|Compose-Git-Grass|Open Source/)
