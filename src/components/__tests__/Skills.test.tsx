@@ -34,7 +34,7 @@ describe('Skills', () => {
       ['Backend', 'Spring Boot', 'REST API', 'MyBatis', '트랜잭션 처리'],
       ['Frontend', 'React', 'TypeScript', 'Vue 3', 'SCSS', '반응형 웹'],
       ['AI Agent', 'Codex', 'Claude Code', '리팩터링', '병렬', 'PR과 CI 결과 확인'],
-      ['Communication', 'Android 팀 리드', 'Jira', 'GitHub', '코드 리뷰', 'Android 멘토링'],
+      ['Communication', 'Jira', 'GitHub', '코드 리뷰'],
     ]
     for (const [category, ...terms] of sharedTerms) {
       const webGroup = screen.getByRole('heading', { name: category }).parentElement!
