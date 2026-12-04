@@ -14,7 +14,7 @@ describe('Career', () => {
     render(<Career />)
 
     expect(screen.getByRole('heading', { level: 3, name: '(주)차트연구소' })).toBeInTheDocument()
-    expect(screen.getByText('2026.02.09 ~ 2026.12.30')).toBeInTheDocument()
+    expect(screen.getByText('2026.02.09 ~ 2027.01.11')).toBeInTheDocument()
   })
 
   it('(주)픽넘버를 경력에 표시하지 않는다', () => {
@@ -277,16 +277,18 @@ describe('getTotalCareer', () => {
     expect(getTotalCareer()).toBe('1개월 미만')
   })
 
-  it('2026년 12월 30일까지 합산한 총 경력을 10개월로 계산한다', () => {
-    expect(careers[0].end).toEqual(new Date(2026, 11, 30))
+  it('2027년 1월 11일까지 합산한 총 경력을 11개월로 계산한다', () => {
+    expect(careers[0].end).toEqual(new Date(2027, 0, 11))
     vi.setSystemTime(new Date(2026, 11, 8))
     expect(getTotalCareer()).toBe('9개월')
     vi.setSystemTime(new Date(2026, 11, 9))
     expect(getTotalCareer()).toBe('10개월')
-    vi.setSystemTime(new Date(2026, 11, 31))
+    vi.setSystemTime(new Date(2027, 0, 8))
     expect(getTotalCareer()).toBe('10개월')
     vi.setSystemTime(new Date(2027, 0, 9))
-    expect(getTotalCareer()).toBe('10개월')
+    expect(getTotalCareer()).toBe('11개월')
+    vi.setSystemTime(new Date(2027, 1, 9))
+    expect(getTotalCareer()).toBe('11개월')
   })
 
   it('총 경력 계산 대상에는 차트연구소만 포함한다', () => {

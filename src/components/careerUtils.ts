@@ -28,9 +28,9 @@ export const careers: CareerEntry[] = [
     role: 'Android Developer | 모바일개발부서 | 연구원/정규직',
     location: '서울시 강서구',
     primaryDuty: '주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원',
-    periodLabel: '2026.02.09 ~ 2026.12.30',
+    periodLabel: '2026.02.09 ~ 2027.01.11',
     start: new Date(2026, 1, 9),
-    end: new Date(2026, 11, 30),
+    end: new Date(2027, 0, 11),
     summary: [
       rich(strong('LS증권 차트 라이브러리'), '의 키패드 결과 전달과 숫자 파싱을 보완해 연속 편집값 누락과 소수점/음수 저장 오류 해결, 이동평균선 체크 상태와 Signal 설정 및 분석도구 속성 반영 보완'),
       rich('기존 차트 엔진을 활용한 ', strong('EasyChart 화면과 지표 설정'), ' 개발, ViewModel과 LiveData로 탭 간 편집 상태를 공유하고 저장, 초기화와 재진입 시 차트와 설정 화면의 값이 일치하도록 처리'),
