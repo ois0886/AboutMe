@@ -189,7 +189,7 @@ describe('projects 데이터 무결성', () => {
     const leadingHighlights = new Map([
       ['naenun-kiosk', ['SSAFY 자율 프로젝트 우수상 수상']],
       ['glim', ['SSAFY 공통 프로젝트 우수상 수상']],
-      ['didimdol', ['(주)PickNumber 산학협력 프로젝트']],
+      ['didimdol', ['한성대학교 DC&M 전공 동아리와 (주)PickNumber 산학협력 프로젝트']],
     ])
     const ssafyProjects = ['naenun-kiosk', 'mo-re', 'glim']
     for (const entry of entries) {
