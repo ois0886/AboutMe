@@ -202,7 +202,7 @@ describe('포트폴리오 라우팅과 스크롤', () => {
   it('경로 변경으로 목차를 닫고 이후 브라우저 이동에서도 다시 열지 않는다', () => {
     renderApp()
     fireEvent.click(screen.getByRole('button', { name: '전체 목차' }))
-    expect(within(screen.getByRole('dialog')).getByRole('link', { name: 'AI 활용 능력' })).toBeInTheDocument()
+    expect(within(screen.getByRole('dialog')).getByRole('link', { name: 'AI 활용' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Open test detail' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(document.body.style.overflow).toBe('')

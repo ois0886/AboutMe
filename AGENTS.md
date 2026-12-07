@@ -32,7 +32,7 @@ src/
     ImageViewer     # 상세 이미지 확대, 화면 맞춤과 원본 크기 보기
     About           # 프로필 사진 + 기본 정보(Email/GitHub/Blog/LinkedIn) + 자기소개
     Career          # 경력 (차트연구소) + 총 경력 자동 계산
-    AiExperience    # AI 활용 능력 (문서 분리, 병렬 작업, 자동화, 검증)
+    AiExperience    # AI 활용 (문서 분리, 병렬 작업, 자동화, 검증)
     Skills          # 기술 스택 (Android, Backend, Frontend, Communication)
     Education       # 교육 이력 (SSAFY, 한성대) + GPA + 주요 과목 성적
     Awards          # 수상 2건 + 자격증 5건 (이미지 토글)
@@ -78,7 +78,7 @@ public/
 
 ## 섹션 순서 (홈)
 
-Header → About → Career(alt) → Projects → OpenSource(alt) → AI 활용 능력 → Skills → Education(alt) → Awards → Activity(alt) → Blog → Contact → Footer
+Header → About → Career(alt) → Projects → OpenSource(alt) → AI 활용 → Skills → Education(alt) → Awards → Activity(alt) → Blog → Contact → Footer
 
 `(alt)`는 `sectionAlt` 교차 배경을 적용한 섹션입니다. 헤더의 주요 링크와 전체 목차는 이 순서를 따릅니다.
 

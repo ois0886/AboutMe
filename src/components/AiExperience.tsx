@@ -16,7 +16,7 @@ function AiExperience() {
 
   return (
     <section id="ai-experience" className="section reveal" ref={ref}>
-      <h2 className="section__title">AI 활용 능력</h2>
+      <h2 className="section__title">AI 활용</h2>
       <ul className={styles.list}>
         {experience.map((item) => (
           <li key={plainText(item)} className={styles.item}>

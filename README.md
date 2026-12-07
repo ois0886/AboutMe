@@ -29,14 +29,14 @@
 
 ## Sections
 
-홈 섹션 순서: About → Career → Projects → Open Source → AI 활용 능력 → Skills → Education → Awards → Activity → Blog → Contact
+홈 섹션 순서: About → Career → Projects → Open Source → AI 활용 → Skills → Education → Awards → Activity → Blog → Contact
 경력과 프로젝트, 공개 배포물을 먼저 배치하고 헤더의 주요 링크와 전체 목차로 이동합니다.
 
 | Section | Description |
 |---------|-------------|
 | About | Profile & introduction (Email / GitHub / Blog / LinkedIn) |
 | Career | Work experience timeline with auto-calculated total career |
-| AI 활용 능력 | 에이전트 작업 지침, 병렬 작업, 문서 검수와 PR 및 CI 자동화 |
+| AI 활용 | 에이전트 작업 지침, 병렬 작업, 문서 검수와 PR 및 CI 자동화 |
 | Skills | Android, Backend, Frontend, Communication |
 | Education | Education history with GPA & course grades |
 | Awards & Certificates | 2 awards, 5 certificates (image toggle) |

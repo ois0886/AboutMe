@@ -244,7 +244,7 @@ describe('projects 데이터 무결성', () => {
     expect(pages.map((page) => page.getAttribute('data-resume-page'))).toEqual(['1', '2'])
     expect(pages.map((page) => Array.from(page.querySelectorAll('h2'), (heading) => heading.textContent)))
       .toEqual([
-        ['Career', 'AI 활용 능력', 'Skills', 'Education', 'Awards', 'Certificates', 'Activity'],
+        ['Career', 'AI 활용', 'Skills', 'Education', 'Awards', 'Certificates', 'Activity'],
         ['Projects'],
       ])
     expect(pages[0].querySelector('[data-career-id="chartlab"]')).not.toBeNull()
