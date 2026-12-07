@@ -6,7 +6,7 @@
   <title>Oh InSeong</title>
   <style>
     :root {
-      --font-title: 20pt;
+      --font-title: 23pt;
       --font-section: 11pt;
       --font-item: 10pt;
       --font-body: 9.5pt;
@@ -76,9 +76,17 @@
     }
 
     .resume-header {
-      margin-bottom: var(--space-3);
-      padding-bottom: var(--space-2);
+      display: flex;
+      align-items: center;
+      gap: calc(var(--space-4) + var(--space-3));
+      margin-bottom: var(--space-section);
+      padding-bottom: var(--space-3);
       border-bottom: 2px solid #111827;
+    }
+
+    .resume-header-info {
+      flex: 1;
+      min-width: 0;
     }
 
     h1 {
@@ -88,11 +96,14 @@
       letter-spacing: 0;
     }
 
-    .headline {
-      margin-top: var(--space-1);
-      color: #374151;
-      font-size: var(--font-item);
-      font-weight: 700;
+    .profile-photo {
+      display: block;
+      flex-shrink: 0;
+      width: 38mm;
+      height: 38mm;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 10%;
     }
 
     .section-heading {
@@ -157,20 +168,19 @@
       margin: 0;
     }
 
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: var(--space-3);
-      row-gap: var(--space-1);
-    }
-
     .contact-section {
-      margin-bottom: var(--space-3);
-      font-size: var(--font-meta);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--space-4);
+      row-gap: var(--space-1);
+      margin-top: var(--space-3);
     }
 
     .contact-item {
-      min-width: 0;
+      display: grid;
+      grid-template-columns: 68px minmax(0, 1fr);
+      gap: var(--space-2);
+      align-items: baseline;
     }
 
     ul {
@@ -274,18 +284,39 @@
     }
 
     @media print {
-      :root {
-        --space-section: 11px;
+      .resume-page {
+        --space-1: 4px;
+        --space-2: 8px;
+        --space-section: 21px;
       }
 
-      [data-resume-page="1"] {
-        --line-body: 1.3;
-        --space-section: 10px;
-        line-height: var(--line-body);
+      .row-title {
+        margin-bottom: 4px;
       }
 
       .resume-project + .resume-project {
-        margin-top: var(--space-3);
+        padding-top: var(--space-4);
+      }
+    }
+
+    @media screen and (max-width: 720px) {
+      .resume-header {
+        align-items: flex-start;
+        gap: var(--space-3);
+        --font-title: 17pt;
+      }
+
+      .profile-photo {
+        width: 22mm;
+        height: 22mm;
+      }
+
+      .contact-section {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .contact-item {
+        display: block;
       }
     }
 
@@ -315,29 +346,29 @@
   <main>
     <div class="resume-page" data-resume-page="1">
     <header class="resume-header">
-      <h1>Oh InSeong(오인성)</h1>
-      <p class="headline">Software Engineer</p>
-    </header>
-
-    <section class="contact-section">
-      <div class="contact-grid">
-        <div class="contact-item"><strong>Email.</strong> <a href="mailto:superohinsung@naver.com">superohinsung@naver.com</a></div>
-        <div class="contact-item"><strong>GitHub.</strong> <a href="https://github.com/ois0886">github.com/ois0886</a></div>
-        <div class="contact-item"><strong>LinkedIn.</strong> <a href="https://www.linkedin.com/in/%EC%9D%B8%EC%84%B1-%EC%98%A4">www.linkedin.com/in/인성-오</a></div>
-        <div class="contact-item"><strong>Portfolio.</strong> <a href="https://ois0886.github.io/AboutMe/">ois0886.github.io/AboutMe/</a></div>
-        <div class="contact-item"><strong>Blog.</strong> <a href="https://superohinsung.tistory.com">superohinsung.tistory.com</a></div>
+      <img class="profile-photo" src="docs/resume-profile.jpg" width="900" height="1200" alt="프로필 사진" />
+      <div class="resume-header-info">
+        <h1>Oh InSeong(오인성)</h1>
+        <div class="contact-section">
+          <div class="contact-item"><strong>Phone.</strong> <a href="tel:01059059620">010-5905-9620</a></div>
+          <div class="contact-item"><strong>Email.</strong> <a href="mailto:superohinsung@naver.com">superohinsung@naver.com</a></div>
+          <div class="contact-item"><strong>GitHub.</strong> <a href="https://github.com/ois0886">github.com/ois0886</a></div>
+          <div class="contact-item"><strong>LinkedIn.</strong> <a href="https://www.linkedin.com/in/%EC%9D%B8%EC%84%B1-%EC%98%A4">www.linkedin.com/in/인성-오</a></div>
+          <div class="contact-item"><strong>Portfolio.</strong> <a href="https://ois0886.github.io/AboutMe/">ois0886.github.io/AboutMe/</a></div>
+          <div class="contact-item"><strong>Blog.</strong> <a href="https://superohinsung.tistory.com">superohinsung.tistory.com</a></div>
+        </div>
       </div>
-    </section>
+    </header>
 
     <section>
       <div class="section-heading">
         <h2>Career</h2>
-        <span class="right-meta" data-career-as-of="2027-01-11">총 경력 11개월</span>
+        <span class="right-meta" data-career-as-of="2026-12-07">총 경력 9개월</span>
       </div>
       <div class="career-item" data-career-id="chartlab">
         <div class="row-title">
           <h3>(주)차트연구소</h3>
-          <span class="right-meta">2026.02.09 ~ 2027.01.11</span>
+          <span class="right-meta">2026.02.09 ~ 재직 중</span>
         </div>
         <p class="meta">Android Developer | 모바일개발부서 | 연구원/정규직 | 서울시 강서구</p>
         <p class="subhead">주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원</p>
@@ -427,7 +458,9 @@
       <div class="row-title"><p class="one-line">정보처리기사 | 한국산업인력공단 | 24203011265G</p><span class="right-meta">2024.12</span></div>
       <div class="row-title"><p class="one-line">ADsP | 한국데이터산업진흥원 | ADsP-043007180</p><span class="right-meta">2024.11</span></div>
     </section>
+    </div>
 
+    <div class="resume-page" data-resume-page="2">
     <section class="activity-section">
       <div class="section-heading">
         <h2>Activity</h2>
@@ -445,31 +478,11 @@
       <div class="row-title"><p class="one-line">한성대학교 교내 전공 소모임 POCS</p><span class="right-meta">2022.06 ~ 2023.12</span></div>
       <div class="row-title"><p class="one-line">한성대학교 교내 PIG 사진동아리 부회장 활동</p><span class="right-meta">2019.03 ~ 2019.12</span></div>
     </section>
-    </div>
 
-    <div class="resume-page" data-resume-page="2">
     <section class="project-section">
       <div class="section-heading">
         <h2>Projects</h2>
       </div>
-      <article class="resume-project" data-project-id="hangil">
-        <div class="row-title">
-          <div class="project-title">
-            <h3>한길졸업 - Android</h3>
-            <span class="project-context">현대자동차그룹 차량용 앱 개발 공모전</span>
-          </div>
-          <span class="right-meta">2026.10.26 ~ 2026.11.13</span>
-        </div>
-        <p class="project-description">운전이 오랜만인 면허 소지자의 생활 경로 연습을 돕는 Pleos 차량용 앱</p>
-        <p class="project-link">Github : <a href="https://github.com/HanGilLab/Android">https://github.com/HanGilLab/Android</a></p>
-        <ul class="project-achievements">
-          <li>Pleos SDK로 기어, 방향지시등, 브레이크를 기록하고 주차 중 연습 준비, 복습, 다음 과제 저장 흐름 구현</li>
-          <li>종료 이력 128건 중 복습할 연습만 Room에서 읽어 첫 응답 시간을 p50 기준 <strong>93.36ms에서 8.07ms로 단축</strong></li>
-          <li>MapLibre 초기화와 도형 계산을 동시에 실행해 위치 표본 1,024개를 담은 복습 지도의 첫 렌더 시간을 p50 기준 <strong>255.74ms에서 166.78ms로 단축</strong></li>
-          <li><strong>Codex</strong> 예약 자동화와 <strong>Codex Code Review</strong>를 활용한 기능 구현, 테스트와 리뷰 지적 수정</li>
-        </ul>
-      </article>
-
       <article class="resume-project" data-project-id="naenun-kiosk">
         <div class="row-title">
           <div class="project-title">
@@ -520,20 +533,6 @@
           <li><strong>Orbit MVI</strong>로 입력 검증과 상태 변경을 ViewModel에 모아 UI 없이 검증 가능한 구조 구성</li>
           <li>DataStore와 인증 모듈에서 토큰 저장, 재발급 실패와 로그아웃 사유 공통 처리</li>
           <li>Channel 기반 Navigator로 화면 이동 요청, 전용 Composable로 백스택 처리 분리</li>
-        </ul>
-      </article>
-
-      <article class="resume-project" data-project-id="quiz-cafe">
-        <div class="row-title">
-          <h3>Quiz Cafe - Android</h3>
-          <span class="right-meta">2025.04 ~ 2025.06</span>
-        </div>
-        <p class="project-description">CS와 개발 지식을 퀴즈로 학습하고 문제집과 학습 기록을 관리하는 Android 앱</p>
-        <p class="project-link">Github : <a href="https://github.com/Kotlin-Android-Study-with-SSAFY/Quiz-Cafe-Android">https://github.com/Kotlin-Android-Study-with-SSAFY/Quiz-Cafe-Android</a></p>
-        <ul class="project-achievements">
-          <li>메인 화면과 마이페이지 개발을 통한 1차 MVP 완성</li>
-          <li>전체 화면의 Compose 구현과 재사용 가능한 공통 UI 개발</li>
-          <li>UiState, Intent, SideEffect로 상태와 이벤트를 분리하는 <strong>MVI 구조 직접 적용</strong></li>
         </ul>
       </article>
 

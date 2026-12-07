@@ -1,6 +1,7 @@
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import projects from '../projects'
+import { resumePhoneNumber } from '../resumeContact'
 import { plainText } from '../../utils/richText'
 
 const normalizeText = (text: string) => text.replace(/\s+/g, ' ').trim()
@@ -178,13 +179,13 @@ describe('projects 데이터 무결성', () => {
     })
   })
 
-  it('이력서는 한길졸업부터 Didimdol까지 카드 원문과 GitHub 주소를 표시한다', () => {
+  it('이력서는 선정된 프로젝트 5개의 카드 원문과 GitHub 주소를 표시한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
     const entries = Array.from(resumeDocument.querySelectorAll('.project-section [data-project-id]'))
 
     expect(entries.map((entry) => entry.getAttribute('data-project-id'))).toEqual([
-      'hangil', 'naenun-kiosk', 'mo-re', 'glim', 'quiz-cafe', 'dear-my-diary', 'didimdol',
+      'naenun-kiosk', 'mo-re', 'glim', 'dear-my-diary', 'didimdol',
     ])
     const leadingHighlights = new Map([
       ['naenun-kiosk', ['SSAFY 자율 프로젝트 우수상 수상']],
@@ -192,7 +193,6 @@ describe('projects 데이터 무결성', () => {
       ['didimdol', ['한성대학교 DC&M 전공 동아리와 (주)PickNumber 산학협력 프로젝트']],
     ])
     const projectContexts = new Map([
-      ['hangil', '현대자동차그룹 차량용 앱 개발 공모전'],
       ['naenun-kiosk', 'SSAFY 프로젝트'],
       ['mo-re', 'SSAFY 프로젝트'],
       ['glim', 'SSAFY 프로젝트'],
@@ -236,7 +236,7 @@ describe('projects 데이터 무결성', () => {
       .not.toBeNull()
   })
 
-  it('이력서는 첫 페이지에 기존 섹션을 배치하고 다음 페이지부터 프로젝트를 배치한다', () => {
+  it('이력서의 2페이지에 활동과 프로젝트를 순서대로 배치한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
 
@@ -244,8 +244,8 @@ describe('projects 데이터 무결성', () => {
     expect(pages.map((page) => page.getAttribute('data-resume-page'))).toEqual(['1', '2'])
     expect(pages.map((page) => Array.from(page.querySelectorAll('h2'), (heading) => heading.textContent)))
       .toEqual([
-        ['Career', 'AI 활용', 'Skills', 'Education', 'Awards', 'Certificates', 'Activity'],
-        ['Projects'],
+        ['Career', 'AI 활용', 'Skills', 'Education', 'Awards', 'Certificates'],
+        ['Activity', 'Projects'],
       ])
     expect(pages[0].querySelector('[data-career-id="chartlab"]')).not.toBeNull()
     expect(resumeDocument.body.textContent).not.toMatch(/Introduction|개발자를 지향합니다|재현 가능한 지식|Compose-Chart|Compose-Git-Grass|Open Source/)
@@ -273,15 +273,15 @@ describe('projects 데이터 무결성', () => {
     }
   })
 
-  it('연락처는 전화번호와 생년월일을 제외하고 블로그 링크를 제공한다', () => {
+  it('연락처는 전화번호와 블로그 링크를 제공하고 생년월일을 제외한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
     const contacts = resumeDocument.querySelector('.contact-section')!
 
-    expect(contacts.textContent).not.toMatch(/Phone|Birth|1996\.06/)
-    expect(contacts.textContent)
-      .not.toMatch(/(?<!\d)(?:010|(?:\+82|0082)[\s().-]*10)[\s().-]*\d{4}[\s().-]*\d{4}(?!\d)/)
-    expect(contacts.querySelector('a[href^="tel:"]')).toBeNull()
+    expect(contacts.textContent).not.toMatch(/Birth|1996\.06/)
+    const phone = contacts.querySelector('a[href^="tel:"]')
+    expect(phone?.textContent).toBe(resumePhoneNumber)
+    expect(phone?.getAttribute('href')).toBe(`tel:${resumePhoneNumber.replaceAll('-', '')}`)
     expect(resumeDocument.querySelector('.contact-section a[href*="superohinsung.tistory.com"]'))
       .not.toBeNull()
     expect(resumeDocument.querySelector('.blog-section')).toBeNull()
@@ -309,11 +309,16 @@ describe('projects 데이터 무결성', () => {
     },
   )
 
-  it('이력서의 이름을 보존하고 직무를 Software Engineer로 표시한다', () => {
+  it('이력서 상단에 프로필 사진, 이름, 연락처 순으로 표시한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
 
-    expect(resumeDocument.querySelector('.resume-header h1')?.textContent).toBe('Oh InSeong(오인성)')
-    expect(resumeDocument.querySelector('.resume-header .headline')?.textContent).toBe('Software Engineer')
+    const header = resumeDocument.querySelector('[data-resume-page="1"] .resume-header')!
+    expect(header.querySelector('h1')?.textContent).toBe('Oh InSeong(오인성)')
+    const photo = header.querySelector('img[alt="프로필 사진"]')
+    expect(header.firstElementChild).toBe(photo)
+    expect(photo?.getAttribute('src')).toBe('docs/resume-profile.jpg')
+    expect(existsSync(resolve(process.cwd(), 'docs/resume-profile.jpg'))).toBe(true)
+    expect(header.textContent).not.toContain('Software Engineer')
   })
 })
