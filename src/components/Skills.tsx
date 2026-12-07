@@ -7,13 +7,10 @@ const skills = [
     category: 'Android',
     items: [
       rich(strong('Kotlin, Jetpack Compose'), ' 기반 UI 개발, 기존 XML 화면의 ', strong('70% 이상을 Compose로 전환'), '하고 여러 화면에서 반복되는 UI를 공통 컴포넌트로 분리'),
-      rich('Canvas API를 활용한 데이터 시각화 컴포넌트 구현, 재사용 가능한 ', strong('Compose UI 라이브러리 2종을 Maven Central에 배포')),
       rich('Coroutines로 독립적인 API 요청을 병렬 처리해 ', strong('화면 로딩 시간 약 56% 단축'), ', 일부 요청이 실패해도 정상 응답 데이터 표시'),
       rich('Room에 서버 데이터를 동기화하고 로컬에서 검색해 ', strong('목록 검색 응답 시간 83% 이상 단축')),
-      'Paging 3로 스크롤 위치에 따라 필요한 페이지를 불러와 초기 화면에서 전체 목록을 내려받는 문제 해결',
       rich('렌더링에 필요한 계산을 백그라운드로 옮기고 초기화와 병렬 처리해 ', strong('첫 프레임 표시까지 걸리는 시간 34.8% 단축')),
       '멀티 모듈과 Clean Architecture로 화면, 도메인 로직, 데이터 접근의 책임 분리, Gradle Convention Plugin으로 공통 빌드 설정 관리',
-      'MVVM과 MVI 기반 화면 상태 관리, 탭 전환과 목록 갱신 시 편집값을 보존하고 화면 이동과 안내 메시지는 일회성 이벤트로 처리',
       rich('JUnit과 MockK로 ', strong('ViewModel 단위 테스트 130여 개 작성'), ', 사용자 입력과 API 응답에 따른 상태 변화 및 예외 처리 검증'),
       rich('GitHub Actions로 빌드, UI 테스트, 내부 테스트 배포를 자동화하고 ', strong('Play Store 정식 배포 및 유지보수'), ' 경험'),
     ],

@@ -31,7 +31,7 @@ describe('Skills', () => {
     expect(resumeDocument.querySelector('.skill-tag, .skill-tags')).toBeNull()
 
     const sharedTerms = [
-      ['Android', 'Kotlin', 'Jetpack Compose', 'Coroutines', '멀티 모듈', 'Maven Central', 'Play Store'],
+      ['Android', 'Kotlin', 'Jetpack Compose', 'Coroutines', '멀티 모듈', 'Play Store'],
       ['Backend', 'Spring Boot', 'REST API', 'MyBatis', '트랜잭션 처리'],
       ['Frontend', 'React', 'TypeScript', 'Vue 3', 'SCSS', '반응형 웹'],
       ['Communication', 'Jira', 'GitHub', '코드 리뷰'],
@@ -57,7 +57,7 @@ describe('Skills', () => {
     render(<Skills />)
 
     const items = screen.getAllByRole('listitem')
-    const technologies = ['Coroutines', 'Room', 'Paging 3', '첫 프레임']
+    const technologies = ['Coroutines', 'Room', '첫 프레임']
     const matchedItems = technologies.map((technology) => {
       const matches = items.filter((item) => item.textContent?.includes(technology))
       expect(matches).toHaveLength(1)
@@ -69,9 +69,8 @@ describe('Skills', () => {
     const localReductionLowerBound = Math.floor((3 - 0.5) / 3 * 100)
     expect(matchedItems[0]).toHaveTextContent(`약 ${parallelReduction}% 단축`)
     expect(matchedItems[1]).toHaveTextContent(`${localReductionLowerBound}% 이상 단축`)
-    expect(matchedItems[2]).not.toHaveTextContent(/%/)
     const renderReduction = ((255.74 - 166.78) / 255.74 * 100).toFixed(1)
-    expect(matchedItems[3]).toHaveTextContent(`${renderReduction}% 단축`)
+    expect(matchedItems[2]).toHaveTextContent(`${renderReduction}% 단축`)
     const androidSkills = screen.getByRole('heading', { name: 'Android' }).parentElement!
     expect(androidSkills).not.toHaveTextContent(/Mo-Re|Didimdol|POCS|356ms|156ms|3~5초|0\.5초/)
   })
