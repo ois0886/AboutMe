@@ -100,7 +100,7 @@ describe('리디자인 콘텐츠 보존', () => {
 
       const sections = Array.from(container.querySelectorAll('main section[id]'))
       expect(sections.map((section) => section.id)).toEqual([
-        'about', 'career', 'projects', 'opensource', 'skills', 'education',
+        'about', 'career', 'projects', 'opensource', 'ai-experience', 'skills', 'education',
         'awards', 'activity', 'blog', 'contact',
       ])
       for (const original of homeBaseline.sections) {

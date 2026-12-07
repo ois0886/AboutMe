@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef } from 'react'
 import { Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 import Header from './components/Header'
 import About from './components/About'
+import AiExperience from './components/AiExperience'
 import Skills from './components/Skills'
 import Career from './components/Career'
 import Education from './components/Education'
@@ -32,6 +33,7 @@ function Home() {
         <Section alt><Career /></Section>
         <Projects />
         <Section alt><OpenSource /></Section>
+        <AiExperience />
         <Skills />
         <Section alt><Education /></Section>
         <Awards />

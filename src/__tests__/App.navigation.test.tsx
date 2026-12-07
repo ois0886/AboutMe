@@ -79,7 +79,7 @@ describe('포트폴리오 라우팅과 스크롤', () => {
   it('홈의 새 섹션 순서를 적용하고 상세 진입 후에도 같은 헤더와 테마를 유지한다', () => {
     const { container } = renderApp()
     expect([...container.querySelectorAll('main > section, main > .sectionAlt > section')].map((element) => element.id)).toEqual([
-      'about', 'career', 'projects', 'opensource', 'skills', 'education', 'awards', 'activity', 'blog', 'contact',
+      'about', 'career', 'projects', 'opensource', 'ai-experience', 'skills', 'education', 'awards', 'activity', 'blog', 'contact',
     ])
     fireEvent.click(screen.getByRole('button', { name: '테마 전환' }))
     fireEvent.click(screen.getByRole('button', { name: 'Open test detail' }))
@@ -194,15 +194,15 @@ describe('포트폴리오 라우팅과 스크롤', () => {
   })
 
   it('홈 섹션 해시로 직접 진입하면 해당 위치로 이동한 뒤 해시를 제거한다', () => {
-    renderApp(['/#contact'])
-    expect(sectionScrolls.map((scroll) => scroll.id)).toEqual(['contact'])
+    renderApp(['/#ai-experience'])
+    expect(sectionScrolls.map((scroll) => scroll.id)).toEqual(['ai-experience'])
     expect(JSON.parse(screen.getByTestId('route-location').textContent!).hash).toBe('')
   })
 
   it('경로 변경으로 목차를 닫고 이후 브라우저 이동에서도 다시 열지 않는다', () => {
     renderApp()
     fireEvent.click(screen.getByRole('button', { name: '전체 목차' }))
-    expect(within(screen.getByRole('dialog')).getAllByRole('link')).toHaveLength(10)
+    expect(within(screen.getByRole('dialog')).getByRole('link', { name: 'AI 활용 능력' })).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Open test detail' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(document.body.style.overflow).toBe('')

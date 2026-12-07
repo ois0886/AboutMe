@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import homeContent from '../../test/home-preserved-content.json'
+import AiExperience from '../AiExperience'
 import Skills from '../Skills'
 
 describe('Skills', () => {
@@ -16,8 +17,8 @@ describe('Skills', () => {
       .toEqual(expected.emphasis)
   })
 
-  it('이력서는 웹의 Skills 분류 순서와 주요 기술을 간결한 일반 텍스트로 표시한다', () => {
-    render(<Skills />)
+  it('이력서는 웹의 Skills와 AI 활용 능력을 간결한 일반 텍스트로 표시한다', () => {
+    render(<><Skills /><AiExperience /></>)
 
     const resumeDocument = new DOMParser().parseFromString(
       readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8'),
@@ -30,10 +31,9 @@ describe('Skills', () => {
     expect(resumeDocument.querySelector('.skill-tag, .skill-tags')).toBeNull()
 
     const sharedTerms = [
-      ['Android', 'Kotlin', 'Jetpack Compose', 'Canvas API', 'Coroutines', '멀티 모듈', 'Maven Central', 'Play Store'],
+      ['Android', 'Kotlin', 'Jetpack Compose', 'Coroutines', '멀티 모듈', 'Maven Central', 'Play Store'],
       ['Backend', 'Spring Boot', 'REST API', 'MyBatis', '트랜잭션 처리'],
       ['Frontend', 'React', 'TypeScript', 'Vue 3', 'SCSS', '반응형 웹'],
-      ['AI Agent', 'Codex', 'Claude Code', '리팩터링', '병렬', 'PR과 CI 결과 확인'],
       ['Communication', 'Jira', 'GitHub', '코드 리뷰'],
     ]
     for (const [category, ...terms] of sharedTerms) {
@@ -43,6 +43,13 @@ describe('Skills', () => {
         expect(webGroup).toHaveTextContent(term)
         expect(resumeGroup.querySelector('.skill-values')?.textContent).toContain(term)
       }
+    }
+
+    const webExperience = screen.getByRole('heading', { name: 'AI 활용 능력' }).closest('section')!
+    const resumeExperience = resumeDocument.getElementById('resume-ai-experience')!
+    for (const term of ['완료 기준', '디자인 패턴', '리팩터링', '병렬', '실제 코드와 테스트 결과', 'PR과 CI 결과 확인']) {
+      expect(webExperience).toHaveTextContent(term)
+      expect(resumeExperience.textContent).toContain(term)
     }
   })
 

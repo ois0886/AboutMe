@@ -2,7 +2,7 @@ import { act, cleanup, render, screen, fireEvent, within } from '@testing-librar
 import { MemoryRouter } from 'react-router-dom'
 import Header from '../Header'
 
-const sectionLabels = ['About', 'Career', 'Projects', 'Open Source', 'Skills', 'Education', 'Awards', 'Activity', 'Blog', 'Contact']
+const sectionLabels = ['About', 'Career', 'Projects', 'Open Source', 'AI 활용 능력', 'Skills', 'Education', 'Awards', 'Activity', 'Blog', 'Contact']
 const scrollIntoView = vi.fn()
 const originalScrollIntoView = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'scrollIntoView')
 let observerCallback: IntersectionObserverCallback
@@ -15,6 +15,7 @@ function renderHeader(path = '/') {
         <section id="about" />
         <section id="career" />
         <section id="projects" />
+        <section id="ai-experience" />
       </main>
     </MemoryRouter>,
   )
@@ -100,11 +101,12 @@ describe('Header', () => {
   it('목차의 섹션 선택은 메뉴를 닫고 해당 섹션으로 이동한다', () => {
     renderHeader()
     fireEvent.click(screen.getByRole('button', { name: '전체 목차' }))
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Projects' }))
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'AI 활용 능력' }))
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
     expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' })
-    expect(document.getElementById('projects')).toHaveFocus()
-    expect(screen.getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'location')
+    expect(document.getElementById('ai-experience')).toHaveFocus()
+    fireEvent.click(screen.getByRole('button', { name: '전체 목차' }))
+    expect(screen.getByRole('link', { name: 'AI 활용 능력' })).toHaveAttribute('aria-current', 'location')
   })
 
   it('교차 관찰 결과와 프로젝트 상세 경로를 현재 섹션으로 표시한다', () => {

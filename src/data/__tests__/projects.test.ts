@@ -191,7 +191,12 @@ describe('projects 데이터 무결성', () => {
       ['glim', ['SSAFY 공통 프로젝트 우수상 수상']],
       ['didimdol', ['한성대학교 DC&M 전공 동아리와 (주)PickNumber 산학협력 프로젝트']],
     ])
-    const ssafyProjects = ['naenun-kiosk', 'mo-re', 'glim']
+    const projectContexts = new Map([
+      ['hangil', '현대자동차그룹 차량용 앱 개발 공모전'],
+      ['naenun-kiosk', 'SSAFY 프로젝트'],
+      ['mo-re', 'SSAFY 프로젝트'],
+      ['glim', 'SSAFY 프로젝트'],
+    ])
     for (const entry of entries) {
       const project = projects.find(({ id }) => id === entry.getAttribute('data-project-id'))!
       const highlights = project.cardSummary.achievements.slice(0, 4)
@@ -201,8 +206,7 @@ describe('projects 데이터 무결성', () => {
       )
       const githubLabel = restricted ? '반출 금지' : github?.url
       expect(entry.querySelector('.row-title h3')?.textContent).toBe(project.title)
-      expect(entry.querySelector('.project-context')?.textContent)
-        .toBe(ssafyProjects.includes(project.id) ? 'SSAFY 프로젝트' : undefined)
+      expect(entry.querySelector('.project-context')?.textContent).toBe(projectContexts.get(project.id))
       expect(entry.querySelector('.row-title .right-meta')?.textContent).toBe(project.period)
       expect(entry.querySelector('.project-description')?.textContent).toBe(project.cardSummary.description)
       expect(Array.from(entry.children, (child) => child.className)).toEqual(
@@ -240,7 +244,7 @@ describe('projects 데이터 무결성', () => {
     expect(pages.map((page) => page.getAttribute('data-resume-page'))).toEqual(['1', '2'])
     expect(pages.map((page) => Array.from(page.querySelectorAll('h2'), (heading) => heading.textContent)))
       .toEqual([
-        ['Career', 'Skills', 'Education', 'Awards', 'Certificates', 'Activity'],
+        ['Career', 'AI 활용 능력', 'Skills', 'Education', 'Awards', 'Certificates', 'Activity'],
         ['Projects'],
       ])
     expect(pages[0].querySelector('[data-career-id="chartlab"]')).not.toBeNull()

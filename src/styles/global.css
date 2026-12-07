@@ -198,28 +198,32 @@ section:focus {
   --section-number: '04';
 }
 
-#skills {
+#ai-experience {
   --section-number: '05';
 }
 
-#education {
+#skills {
   --section-number: '06';
 }
 
-#awards {
+#education {
   --section-number: '07';
 }
 
-#activity {
+#awards {
   --section-number: '08';
 }
 
-#blog {
+#activity {
   --section-number: '09';
 }
 
-#contact {
+#blog {
   --section-number: '10';
+}
+
+#contact {
+  --section-number: '11';
 }
 
 .sectionAlt {

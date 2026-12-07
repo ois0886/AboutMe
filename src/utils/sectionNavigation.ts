@@ -3,6 +3,7 @@ export const portfolioSections = [
   { label: 'Career', target: 'career' },
   { label: 'Projects', target: 'projects' },
   { label: 'Open Source', target: 'opensource' },
+  { label: 'AI 활용 능력', target: 'ai-experience' },
   { label: 'Skills', target: 'skills' },
   { label: 'Education', target: 'education' },
   { label: 'Awards', target: 'awards' },

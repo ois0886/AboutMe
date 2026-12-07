@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import Awards from '../Awards'
 
 describe('Awards', () => {
-  it('한국사 2급의 주관 기관을 웹과 이력서에 표시하고 이력서 날짜는 월까지 표시한다', () => {
+  it('한국사 2급은 웹 자격증 목록에만 표시한다', () => {
     render(<Awards />)
     const list = screen.getByRole('heading', { name: 'Certificates' }).nextElementSibling!
     const card = within(list.firstElementChild as HTMLElement)
@@ -18,13 +18,7 @@ describe('Awards', () => {
       readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8'),
       'text/html',
     )
-    const certificate = Array.from(resumeDocument.querySelectorAll('section'))
-      .find((section) => section.querySelector('h2')?.textContent === 'Certificates')
-      ?.querySelector('.row-title')
-
-    expect(certificate?.querySelector('.one-line')?.textContent)
-      .toBe('한국사능력검정시험 2급 | 국사편찬위원회')
-    expect(certificate?.querySelector('.right-meta')?.textContent).toBe('2026.12')
+    expect(resumeDocument.body.textContent).not.toContain('한국사능력검정시험 2급')
   })
 
   it('이력서의 Claude Code in Action 수료 정보는 웹과 일치한다', () => {

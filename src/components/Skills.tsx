@@ -34,14 +34,6 @@ const skills = [
     ],
   },
   {
-    category: 'AI Agent',
-    items: [
-      rich(strong('Codex와 Claude Code'), '를 기능 구현, 리팩터링, 테스트 작성과 문서화에 활용'),
-      '코드 구조와 작업별 완료 기준을 문서화하고, 독립적인 작업을 여러 에이전트에 나누어 병렬 진행',
-      'PR과 CI 결과 확인을 자동화하고, 코드 리뷰에서 발견한 문제를 수정한 뒤 관련 테스트로 검증',
-    ],
-  },
-  {
     category: 'Communication',
     items: [
       '기획, 디자인, 백엔드, AI 담당자와 요구사항 및 기능 연동 방식 조율',
