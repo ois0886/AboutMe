@@ -17,7 +17,7 @@ describe('Skills', () => {
       .toEqual(expected.emphasis)
   })
 
-  it('이력서는 웹의 Skills와 AI 활용을 간결한 일반 텍스트로 표시한다', () => {
+  it('이력서는 웹의 Skills 핵심 문구와 AI 활용 세 항목을 표시한다', () => {
     render(<><Skills /><AiExperience /></>)
 
     const resumeDocument = new DOMParser().parseFromString(
@@ -47,9 +47,10 @@ describe('Skills', () => {
 
     const webExperience = screen.getByRole('heading', { name: 'AI 활용' }).closest('section')!
     const resumeExperience = resumeDocument.getElementById('resume-ai-experience')!
-    for (const term of ['완료 기준', '디자인 패턴', '리팩터링', '병렬', '실제 코드와 테스트 결과', 'PR과 CI 결과 확인']) {
-      expect(webExperience).toHaveTextContent(term)
-      expect(resumeExperience.textContent).toContain(term)
+    expect(webExperience.querySelectorAll('li')).toHaveLength(3)
+    for (const selector of ['li', 'strong']) {
+      expect(Array.from(resumeExperience.querySelectorAll(selector), (item) => item.textContent))
+        .toEqual(Array.from(webExperience.querySelectorAll(selector), (item) => item.textContent))
     }
   })
 

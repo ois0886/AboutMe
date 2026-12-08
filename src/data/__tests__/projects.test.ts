@@ -200,7 +200,7 @@ describe('projects 데이터 무결성', () => {
     for (const entry of entries) {
       const project = projects.find(({ id }) => id === entry.getAttribute('data-project-id'))!
       const highlights = project.cardSummary.achievements.slice(0, 4)
-      const restricted = ['naenun-kiosk', 'mo-re'].includes(project.id)
+      const restricted = ['naenun-kiosk', 'mo-re', 'dear-my-diary'].includes(project.id)
       const github = restricted ? undefined : project.links.find(({ url }) =>
         new URL(url).hostname === 'github.com' && !new URL(url).pathname.startsWith('/user-attachments/'),
       )
@@ -232,8 +232,9 @@ describe('projects 데이터 무결성', () => {
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
 
     expect(resumeDocument.body.textContent).not.toMatch(/병역사항|사회복무요원|금천고등학교/)
-    expect(resumeDocument.querySelector('.contact-section a[href="https://ois0886.github.io/AboutMe/"]'))
-      .not.toBeNull()
+    const webLink = resumeDocument.querySelector('.contact-item a[href="https://ois0886.github.io/AboutMe/"]')
+    expect(webLink?.textContent).toBe('ois0886.github.io/AboutMe/')
+    expect(webLink?.previousElementSibling?.textContent).toBe('Web.')
   })
 
   it('이력서의 2페이지에 활동과 프로젝트를 순서대로 배치한다', () => {
