@@ -47,7 +47,12 @@ describe('Skills', () => {
 
     const webExperience = screen.getByRole('heading', { name: 'AI 활용' }).closest('section')!
     const resumeExperience = resumeDocument.getElementById('resume-ai-experience')!
-    for (const term of ['완료 기준', '디자인 패턴', '리팩터링', '병렬', '실제 코드와 테스트 결과', 'PR과 CI 결과 확인']) {
+    expect(resumeExperience.querySelectorAll('li')).toHaveLength(4)
+    for (const selector of ['li', 'strong']) {
+      const firstTwo = (section: Element) => Array.from(section.querySelectorAll(selector), (item) => item.textContent).slice(0, 2)
+      expect(firstTwo(resumeExperience)).toEqual(firstTwo(webExperience))
+    }
+    for (const term of ['실제 코드와 테스트 결과', 'PR과 CI 결과 확인']) {
       expect(webExperience).toHaveTextContent(term)
       expect(resumeExperience.textContent).toContain(term)
     }
