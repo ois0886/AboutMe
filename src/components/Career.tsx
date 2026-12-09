@@ -1,16 +1,24 @@
+import { useEffect, useState } from 'react'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { plainText, renderRichText } from '../utils/richText'
-import { careers, getTotalCareer } from './careerUtils'
+import { careers, getCareerPeriod, getKoreanDate, getTotalCareer } from './careerUtils'
 import styles from './Career.module.css'
 
 function Career() {
   const ref = useScrollReveal<HTMLElement>()
+  const [today, setToday] = useState(getKoreanDate)
+
+  useEffect(() => {
+    const nextMidnight = Date.parse(`${today}T24:00:00+09:00`)
+    const timer = window.setTimeout(() => setToday(getKoreanDate()), nextMidnight - Date.now())
+    return () => window.clearTimeout(timer)
+  }, [today])
 
   return (
     <section id="career" className="section reveal" ref={ref}>
       <div>
       <h2 className="section__title" aria-label="Career">Career</h2>
-        <p className={styles.totalCareer}>총 경력 {getTotalCareer()}</p>
+        <p className={styles.totalCareer}>총 경력 {getTotalCareer(careers, today)}</p>
         <div className={styles.list}>
           {careers.map((career) => (
             <article key={career.company} aria-label={career.company} className={styles.card}>
@@ -23,7 +31,7 @@ function Career() {
                   </p>
                   {career.primaryDuty && <p className={styles.role}>{career.primaryDuty}</p>}
                 </div>
-                <span className={styles.period}>{career.periodLabel}</span>
+                <span className={styles.period}>{getCareerPeriod(career, today)}</span>
               </div>
               <ul className={styles.tasks}>
                 {(career.summary ?? career.tasks).map((task) => (

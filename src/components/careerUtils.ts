@@ -3,11 +3,11 @@ import { rich, strong, type RichText } from '../utils/richText'
 type CareerEntry = {
   company: string
   role: string
-  periodLabel: string
   location?: string
   primaryDuty?: string
-  start: Date
-  end?: Date
+  start: string
+  end?: string
+  endAnnouncedOn?: string
   tasks: string[]
   summary?: RichText[]
   problemSolvings?: Array<{
@@ -28,8 +28,9 @@ export const careers: CareerEntry[] = [
     role: 'Android Developer | 모바일개발부서 | 연구원/정규직',
     location: '서울시 강서구',
     primaryDuty: '주요업무 : MTS Android UI 개발 및 고객사 유지보수 지원',
-    periodLabel: '2026.02.09 ~ 재직 중',
-    start: new Date(2026, 1, 9),
+    start: '2026-02-09',
+    end: '2027-01-11',
+    endAnnouncedOn: '2026-12-09',
     summary: [
       rich(strong('LS증권 차트 라이브러리'), '의 키패드 결과 전달과 숫자 파싱을 보완해 연속 편집값 누락과 소수점/음수 저장 오류 해결, 이동평균선 체크 상태와 Signal 설정 및 분석도구 속성 반영 보완'),
       rich('기존 차트 엔진을 활용한 ', strong('EasyChart 화면과 지표 설정'), ' 개발, ViewModel과 LiveData로 탭 간 편집 상태를 공유하고 저장, 초기화와 재진입 시 차트와 설정 화면의 값이 일치하도록 처리'),
@@ -70,10 +71,26 @@ export const careers: CareerEntry[] = [
   },
 ]
 
+const koreanDateFormatter = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Seoul' })
+
+export function getKoreanDate() {
+  return koreanDateFormatter.format(new Date())
+}
+
+export function getCareerPeriod(career: CareerEntry, asOf: string) {
+  const start = career.start.replaceAll('-', '.')
+  if (!career.end || (career.endAnnouncedOn && asOf < career.endAnnouncedOn)) {
+    return `${start} ~ 재직 중`
+  }
+
+  const end = career.end.replaceAll('-', '.')
+  return `${start} ~ ${end}${asOf <= career.end ? '(퇴사예정)' : ''}`
+}
+
 function getCareerMonths(start: Date, end: Date) {
-  const years = end.getFullYear() - start.getFullYear()
-  const months = end.getMonth() - start.getMonth()
-  const dayAdjustment = end.getDate() < start.getDate() ? 1 : 0
+  const years = end.getUTCFullYear() - start.getUTCFullYear()
+  const months = end.getUTCMonth() - start.getUTCMonth()
+  const dayAdjustment = end.getUTCDate() < start.getUTCDate() ? 1 : 0
   const totalMonths = years * 12 + months - dayAdjustment
 
   if (end < start) return 0
@@ -82,15 +99,14 @@ function getCareerMonths(start: Date, end: Date) {
   return totalMonths
 }
 
-export function getTotalCareer(entries: readonly CareerEntry[] = careers) {
-  const now = new Date()
+export function getTotalCareer(entries: readonly CareerEntry[] = careers, asOf = getKoreanDate()) {
+  const today = new Date(asOf)
 
   const totalMonths = entries.reduce((sum, career) => {
     // 종료일도 근무 기간에 포함하므로 다음 날 0시까지 계산한다.
-    const end = career.end
-      ? new Date(career.end.getFullYear(), career.end.getMonth(), career.end.getDate() + 1)
-      : now
-    return sum + getCareerMonths(career.start, end > now ? now : end)
+    const end = new Date(career.end ?? asOf)
+    if (career.end) end.setUTCDate(end.getUTCDate() + 1)
+    return sum + getCareerMonths(new Date(career.start), end < today ? end : today)
   }, 0)
 
   const years = Math.floor(totalMonths / 12)

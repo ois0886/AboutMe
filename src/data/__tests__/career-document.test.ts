@@ -21,10 +21,10 @@ describe('경력기술서', () => {
     const document = readCareerDocument()
     const header = Array.from(document.querySelectorAll('[data-source-header]'), (item) => item.textContent)
     expect(header).toEqual(preserved.header)
-    const { company, role, location, primaryDuty, periodLabel } = careers[0]
+    const { company, role, location, primaryDuty, start, end } = careers[0]
     expect(header).toContain([company, ...role.split(' | '), location].join(' / '))
     expect(header).toContain(primaryDuty)
-    expect(header).toContain(`재직 기간: ${periodLabel}`)
+    expect(header).toContain(`재직 기간: ${start.replaceAll('-', '.')} ~ ${end?.replaceAll('-', '.')}`)
     const sections = Array.from(document.querySelectorAll('.career-section'))
     expect(sections.map((section) => ({
       title: section.querySelector('h2')?.textContent,

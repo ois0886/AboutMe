@@ -1,20 +1,29 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import Activity from '../Activity'
 import Career from '../Career'
 import Education from '../Education'
-import { careers, getTotalCareer } from '../careerUtils'
+import { careers, getCareerPeriod, getTotalCareer } from '../careerUtils'
 import { plainText } from '../../utils/richText'
 
 const normalizeText = (text: string) => text.replace(/\s+/g, ' ').trim()
 
 describe('Career', () => {
-  it('(주)차트연구소의 회사명과 근무 기간을 표시한다', () => {
-    render(<Career />)
+  it('한국 시간으로 퇴사일 자정을 지나면 열린 페이지에서 퇴사예정 문구가 사라진다', () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2027-01-11T23:59:59.999+09:00'))
+      render(<Career />)
 
-    expect(screen.getByRole('heading', { level: 3, name: '(주)차트연구소' })).toBeInTheDocument()
-    expect(screen.getByText('2026.02.09 ~ 재직 중')).toBeInTheDocument()
+      const chartlab = within(screen.getByRole('article', { name: '(주)차트연구소' }))
+      expect(chartlab.getByText('2026.02.09 ~ 2027.01.11(퇴사예정)')).toBeInTheDocument()
+      act(() => vi.advanceTimersByTime(1))
+      expect(chartlab.getByText('2026.02.09 ~ 2027.01.11')).toBeInTheDocument()
+      expect(chartlab.queryByText(/퇴사예정/)).not.toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('(주)픽넘버를 경력에 표시하지 않는다', () => {
@@ -108,20 +117,13 @@ describe('Career', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
     const careerItem = resumeDocument.querySelector('[data-career-id="chartlab"]')
-    expect(careerItem?.querySelector('.row-title .right-meta')?.textContent).toBe(careers[0].periodLabel)
     const careerSection = careerItem?.closest('section')
     const totalCareerElement = careerSection?.querySelector('.section-heading .right-meta')
-    const asOf = totalCareerElement?.getAttribute('data-career-as-of')
-    const referenceDate = new Date(`${asOf}T00:00:00`)
-    expect(referenceDate.getTime()).toBeGreaterThanOrEqual(careers[0].start.getTime())
-    vi.useFakeTimers()
-    try {
-      vi.setSystemTime(referenceDate)
-      expect(totalCareerElement?.textContent)
-        .toBe(`총 경력 ${getTotalCareer([careers[0]])}`)
-    } finally {
-      vi.useRealTimers()
-    }
+    const asOf = totalCareerElement!.getAttribute('data-career-as-of')!
+    expect(Date.parse(asOf)).toBeGreaterThanOrEqual(Date.parse(careers[0].start))
+    expect(careerItem?.querySelector('.row-title .right-meta')?.textContent)
+      .toBe(getCareerPeriod(careers[0], asOf))
+    expect(totalCareerElement?.textContent).toBe(`총 경력 ${getTotalCareer([careers[0]], asOf)}`)
   })
 
   it('경력 문구에 설명 없이 사용되는 내부 용어가 없다', () => {
@@ -219,6 +221,10 @@ describe('Education', () => {
 })
 
 describe('getTotalCareer', () => {
+  function setKoreanMidnight(date: string) {
+    vi.setSystemTime(new Date(`${date}T00:00:00+09:00`))
+  }
+
   beforeEach(() => {
     vi.useFakeTimers()
   })
@@ -228,26 +234,26 @@ describe('getTotalCareer', () => {
   })
 
   it.each([
-    ['입사 전', new Date(2026, 1, 8)],
-    ['입사 당일', new Date(2026, 1, 9)],
-    ['한 달을 채우기 전', new Date(2026, 2, 8)],
+    ['입사 전', '2026-02-08'],
+    ['입사 당일', '2026-02-09'],
+    ['한 달을 채우기 전', '2026-03-08'],
   ])('차트연구소만 계산하면 %s에 1개월 미만을 반환한다', (_, date) => {
-    vi.setSystemTime(date)
+    setKoreanMidnight(date)
     expect(getTotalCareer([careers[0]])).toBe('1개월 미만')
   })
 
   it('차트연구소 입사일로부터 한 달을 채우면 1개월을 반환한다', () => {
-    vi.setSystemTime(new Date(2026, 2, 9))
+    setKoreanMidnight('2026-03-09')
     expect(getTotalCareer()).toBe('1개월')
   })
 
   it('완전히 경과한 개월 수만 반환하고 남은 일수는 올림하지 않는다', () => {
-    vi.setSystemTime(new Date(2026, 4, 15)) // (주)차트연구소 3개월 6일
+    setKoreanMidnight('2026-05-15') // (주)차트연구소 3개월 6일
     expect(getTotalCareer()).toBe('3개월')
   })
 
   it('달이 바뀌어도 입사일에 도달하기 전에는 개월 수가 늘어나지 않는다', () => {
-    vi.setSystemTime(new Date(2026, 6, 1)) // (주)차트연구소 4개월 22일
+    setKoreanMidnight('2026-07-01') // (주)차트연구소 4개월 22일
     expect(getTotalCareer()).toBe('4개월')
   })
 
@@ -257,7 +263,7 @@ describe('getTotalCareer', () => {
     [18, '7개월'],
     [28, '7개월'],
   ])('2026년 9월 %i일 기준 경력은 %s이다', (day, expected) => {
-    vi.setSystemTime(new Date(2026, 8, day))
+    setKoreanMidnight(`2026-09-${String(day).padStart(2, '0')}`)
     expect(getTotalCareer()).toBe(expected)
   })
 
@@ -266,23 +272,24 @@ describe('getTotalCareer', () => {
     [8, '7개월'],
     [9, '8개월'],
   ])('2026년 10월 %i일 기준 경력은 %s이다', (day, expected) => {
-    vi.setSystemTime(new Date(2026, 9, day))
+    setKoreanMidnight(`2026-10-${String(day).padStart(2, '0')}`)
     expect(getTotalCareer()).toBe(expected)
   })
 
   it('차트연구소 입사 전에는 1개월 미만을 반환한다', () => {
-    vi.setSystemTime(new Date(2026, 1, 8))
+    setKoreanMidnight('2026-02-08')
     expect(getTotalCareer()).toBe('1개월 미만')
   })
 
   it.each([
-    [new Date(2026, 11, 7), '9개월'],
-    [new Date(2026, 11, 9), '10개월'],
-    [new Date(2027, 0, 8), '10개월'],
-    [new Date(2027, 0, 9), '11개월'],
-    [new Date(2027, 1, 9), '1년'],
-  ])('재직 중인 차트연구소의 %s 기준 경력은 %s이다', (date, expected) => {
-    vi.setSystemTime(date)
+    ['2026-12-07', '9개월'],
+    ['2026-12-09', '10개월'],
+    ['2027-01-08', '10개월'],
+    ['2027-01-09', '11개월'],
+    ['2027-01-11', '11개월'],
+    ['2027-02-09', '11개월'],
+  ])('차트연구소의 %s 기준 경력은 %s이다', (date, expected) => {
+    setKoreanMidnight(date)
     expect(getTotalCareer()).toBe(expected)
   })
 
