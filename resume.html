@@ -62,7 +62,7 @@
       margin-bottom: var(--space-section);
     }
 
-    .activity-section {
+    .dated-list-section {
       break-inside: avoid;
       page-break-inside: avoid;
     }
@@ -273,10 +273,17 @@
       margin-top: var(--space-2);
     }
 
-    .group {
-      margin: var(--space-1) 0;
-      break-inside: avoid;
-      page-break-inside: avoid;
+    .dated-list {
+      list-style-type: disc;
+    }
+
+    .dated-list .row-title {
+      margin-bottom: 0;
+    }
+
+    .dated-list ul {
+      margin-top: var(--space-1);
+      list-style-type: circle;
     }
 
     section > :last-child {
@@ -381,18 +388,6 @@
       </div>
     </section>
 
-    <section id="resume-ai-experience">
-      <div class="section-heading">
-        <h2>AI 활용</h2>
-      </div>
-      <ul>
-        <li>작업별 범위와 완료 기준을 정하고, <strong>공통 지침에서 해당 작업에 필요한 코딩 규칙과 아키텍처 문서만 참조</strong>하도록 구성</li>
-        <li>구현, 테스트 작성, 기술 문서 정리 중 <strong>서로 의존하지 않는 작업에 에이전트 병렬 실행을 적용</strong>하고 결과를 완료 기준과 대조</li>
-        <li>설계 결정, 변경 사항과 실행 절차를 문서화하고 <strong>실제 코드와 테스트 결과</strong>로 설명과 예제 검증</li>
-        <li>예약 작업으로 <strong>PR과 CI 결과 확인을 자동화</strong>하고 AI 코드 리뷰 지적 사항을 수정한 뒤 관련 테스트로 재검증</li>
-      </ul>
-    </section>
-
     <section>
       <div class="section-heading">
         <h2>Skills</h2>
@@ -415,6 +410,18 @@
           <dd class="skill-values">Jira와 GitHub로 이슈 공유, 코드 리뷰, API 사용 문서 작성</dd>
         </div>
       </dl>
+    </section>
+
+    <section id="resume-ai-experience">
+      <div class="section-heading">
+        <h2>AI 활용</h2>
+      </div>
+      <ul>
+        <li>작업별 범위와 완료 기준을 정하고, <strong>공통 지침에서 해당 작업에 필요한 코딩 규칙과 아키텍처 문서만 참조</strong>하도록 구성</li>
+        <li>구현, 테스트 작성, 기술 문서 정리 중 <strong>서로 의존하지 않는 작업에 에이전트 병렬 실행을 적용</strong>하고 결과를 완료 기준과 대조</li>
+        <li>설계 결정, 변경 사항과 실행 절차를 문서화하고 <strong>실제 코드와 테스트 결과</strong>로 설명과 예제 검증</li>
+        <li>예약 작업으로 <strong>PR과 CI 결과 확인을 자동화</strong>하고 AI 코드 리뷰 지적 사항을 수정한 뒤 관련 테스트로 재검증</li>
+      </ul>
     </section>
 
     <section>
@@ -441,42 +448,70 @@
       </div>
     </section>
 
-    <section>
-      <div class="section-heading">
-        <h2>Awards</h2>
-      </div>
-      <div class="row-title"><p class="one-line">SSAFY 자율 프로젝트 우수상 | 삼성전자 | 2025-23-050154</p><span class="right-meta">2025.11</span></div>
-      <div class="row-title"><p class="one-line">SSAFY 공통 프로젝트 우수상 | 삼성전자 | 2025-23-050065</p><span class="right-meta">2025.08</span></div>
-    </section>
-
-    <section>
+    <section class="dated-list-section">
       <div class="section-heading">
         <h2>Certificates</h2>
       </div>
-      <div class="row-title"><p class="one-line">Claude Code in Action | Anthropic | po6dwyvk5zs7</p><span class="right-meta">2026.04</span></div>
-      <div class="row-title"><p class="one-line">SQLD | 한국데이터산업진흥원 | SQLD-060003832</p><span class="right-meta">2026.03</span></div>
-      <div class="row-title"><p class="one-line">정보처리기사 | 한국산업인력공단 | 24203011265G</p><span class="right-meta">2024.12</span></div>
-      <div class="row-title"><p class="one-line">ADsP | 한국데이터산업진흥원 | ADsP-043007180</p><span class="right-meta">2024.11</span></div>
+      <ul class="dated-list">
+        <li>
+          <div class="row-title"><p class="one-line">Claude Code in Action | Anthropic | po6dwyvk5zs7</p><span class="right-meta">2026.04</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">SQLD | 한국데이터산업진흥원 | SQLD-060003832</p><span class="right-meta">2026.03</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">정보처리기사 | 한국산업인력공단 | 24203011265G</p><span class="right-meta">2024.12</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">ADsP | 한국데이터산업진흥원 | ADsP-043007180</p><span class="right-meta">2024.11</span></div>
+        </li>
+      </ul>
+    </section>
+
+    <section class="dated-list-section">
+      <div class="section-heading">
+        <h2>Awards</h2>
+      </div>
+      <ul class="dated-list">
+        <li>
+          <div class="row-title"><p class="one-line">SSAFY 자율 프로젝트 우수상 | 삼성전자 | 2025-23-050154</p><span class="right-meta">2025.11</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">SSAFY 공통 프로젝트 우수상 | 삼성전자 | 2025-23-050065</p><span class="right-meta">2025.08</span></div>
+        </li>
+      </ul>
     </section>
     </div>
 
     <div class="resume-page" data-resume-page="2">
-    <section class="activity-section">
+    <section class="dated-list-section">
       <div class="section-heading">
         <h2>Activity</h2>
       </div>
-      <div class="row-title"><p class="one-line">한성대학교 LBT 지식 나눔 프로젝트 — "알고리즘을 공부하는 방법" 발표</p><span class="right-meta">2023.07</span></div>
-      <div class="row-title"><p class="one-line">한성대학교 새싹 SW교육 캠프 조교</p><span class="right-meta">2023.01 ~ 2023.02</span></div>
-      <div class="row-title"><p class="one-line">한성대학교 전공 소모임 안드로이드 멘토</p><span class="right-meta">2022.09 ~ 2023.09</span></div>
-      <div class="group">
-        <div class="row-title"><p class="one-line">한성대학교 교내 전공동아리 DC&M</p><span class="right-meta">2022.06 ~ 2023.12</span></div>
-        <ul>
-          <li>알고리즘 스터디 주최 및 활동 (2023.06 ~ 2023.12)</li>
-          <li>(주)PickNumber 산학 협력 프로젝트 참여 — 전국 업체 예약 및 위치 서비스 앱 개발 (2023.01 ~ 2023.06)</li>
-        </ul>
-      </div>
-      <div class="row-title"><p class="one-line">한성대학교 교내 전공 소모임 POCS</p><span class="right-meta">2022.06 ~ 2023.12</span></div>
-      <div class="row-title"><p class="one-line">한성대학교 교내 PIG 사진동아리 부회장 활동</p><span class="right-meta">2019.03 ~ 2019.12</span></div>
+      <ul class="dated-list">
+        <li>
+          <div class="row-title"><p class="one-line">한성대학교 LBT 지식 나눔 프로젝트 — "알고리즘을 공부하는 방법" 발표</p><span class="right-meta">2023.07</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">한성대학교 새싹 SW교육 캠프 조교</p><span class="right-meta">2023.01 ~ 2023.02</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">한성대학교 전공 소모임 안드로이드 멘토</p><span class="right-meta">2022.09 ~ 2023.09</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">한성대학교 교내 전공동아리 DC&M</p><span class="right-meta">2022.06 ~ 2023.12</span></div>
+          <ul>
+            <li>알고리즘 스터디 주최 및 활동 (2023.06 ~ 2023.12)</li>
+            <li>(주)PickNumber 산학 협력 프로젝트 참여 — 전국 업체 예약 및 위치 서비스 앱 개발 (2023.01 ~ 2023.06)</li>
+          </ul>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">한성대학교 교내 전공 소모임 POCS</p><span class="right-meta">2022.06 ~ 2023.12</span></div>
+        </li>
+        <li>
+          <div class="row-title"><p class="one-line">한성대학교 교내 PIG 사진동아리 부회장 활동</p><span class="right-meta">2019.03 ~ 2019.12</span></div>
+        </li>
+      </ul>
     </section>
 
     <section class="project-section">

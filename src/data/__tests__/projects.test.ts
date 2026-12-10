@@ -237,7 +237,7 @@ describe('projects 데이터 무결성', () => {
     expect(webLink?.previousElementSibling?.textContent).toBe('Web.')
   })
 
-  it('이력서의 2페이지에 활동과 프로젝트를 순서대로 배치한다', () => {
+  it('이력서는 두 페이지에 섹션 순서와 날짜 목록 구조를 적용한다', () => {
     const resumeHtml = readFileSync(resolve(process.cwd(), 'resume.html'), 'utf8')
     const resumeDocument = new DOMParser().parseFromString(resumeHtml, 'text/html')
 
@@ -245,9 +245,20 @@ describe('projects 데이터 무결성', () => {
     expect(pages.map((page) => page.getAttribute('data-resume-page'))).toEqual(['1', '2'])
     expect(pages.map((page) => Array.from(page.querySelectorAll('h2'), (heading) => heading.textContent)))
       .toEqual([
-        ['Career', 'AI 활용', 'Skills', 'Education', 'Awards', 'Certificates'],
+        ['Career', 'Skills', 'AI 활용', 'Education', 'Certificates', 'Awards'],
         ['Activity', 'Projects'],
       ])
+
+    const datedSections = Array.from(resumeDocument.querySelectorAll('.dated-list-section'))
+    expect(datedSections.map((section) => section.querySelector('h2')?.textContent))
+      .toEqual(['Certificates', 'Awards', 'Activity'])
+    const datedItems = datedSections.map((section) => Array.from(section.querySelectorAll(':scope > ul.dated-list > li')))
+    expect(datedItems.map((items) => items.length)).toEqual([4, 2, 6])
+    for (const item of datedItems.flat()) {
+      expect(item.querySelector(':scope > .row-title > p + .right-meta')?.textContent).toBeTruthy()
+    }
+    expect(datedSections[2].querySelectorAll(':scope > ul.dated-list > li > ul > li')).toHaveLength(2)
+
     expect(pages[0].querySelector('[data-career-id="chartlab"]')).not.toBeNull()
     expect(resumeDocument.body.textContent).not.toMatch(/Introduction|개발자를 지향합니다|재현 가능한 지식|Compose-Chart|Compose-Git-Grass|Open Source/)
   })
