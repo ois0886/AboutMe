@@ -32,6 +32,8 @@ const certificates: AwardItem[] = [
     title: '한국사능력검정시험 2급',
     date: '2026.12.11',
     org: '국사편찬위원회',
+    id: '81-218204',
+    image: 'screenshot/korean-history-certificate.png',
   },
   {
     title: 'Claude Code in Action',

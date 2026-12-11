@@ -260,7 +260,7 @@
     },
     {
       "id": "awards",
-      "text": "Awards & CertificatesAwardsSSAFY 자율 프로젝트 우수상삼성전자2025.11.202025-23-050154수상증접기SSAFY 공통 프로젝트 우수상삼성전자2025.08.182025-23-050065수상증접기Certificates한국사능력검정시험 2급국사편찬위원회2026.12.11Claude Code in ActionAnthropic2026.04.23po6dwyvk5zs7자격증접기SQLD한국데이터산업진흥원2026.03.27SQLD-060003832자격증접기정보처리기사한국산업인력공단2024.12.1124203011265G자격증접기ADsP한국데이터산업진흥원2024.11.29ADsP-043007180자격증접기Language test",
+      "text": "Awards & CertificatesAwardsSSAFY 자율 프로젝트 우수상삼성전자2025.11.202025-23-050154수상증접기SSAFY 공통 프로젝트 우수상삼성전자2025.08.182025-23-050065수상증접기Certificates한국사능력검정시험 2급국사편찬위원회2026.12.1181-218204자격증접기Claude Code in ActionAnthropic2026.04.23po6dwyvk5zs7자격증접기SQLD한국데이터산업진흥원2026.03.27SQLD-060003832자격증접기정보처리기사한국산업인력공단2024.12.1124203011265G자격증접기ADsP한국데이터산업진흥원2024.11.29ADsP-043007180자격증접기Language test",
       "textSegments": [
         "Awards & Certificates",
         "Awards",
@@ -278,6 +278,8 @@
         "한국사능력검정시험 2급",
         "국사편찬위원회",
         "2026.12.11",
+        "81-218204",
+        "자격증접기",
         "Claude Code in Action",
         "Anthropic",
         "2026.04.23",
@@ -331,6 +333,10 @@
         {
           "src": "screenshot/공통프로젝트우수상.png",
           "alt": "SSAFY 공통 프로젝트 우수상"
+        },
+        {
+          "src": "screenshot/korean-history-certificate.png",
+          "alt": "한국사능력검정시험 2급"
         },
         {
           "src": "screenshot/claude in action.png",

@@ -253,7 +253,7 @@ describe('projects 데이터 무결성', () => {
     expect(datedSections.map((section) => section.querySelector('h2')?.textContent))
       .toEqual(['Certificates', 'Awards', 'Activity'])
     const datedItems = datedSections.map((section) => Array.from(section.querySelectorAll(':scope > ul.dated-list > li')))
-    expect(datedItems.map((items) => items.length)).toEqual([4, 2, 6])
+    expect(datedItems.map((items) => items.length)).toEqual([5, 2, 6])
     for (const item of datedItems.flat()) {
       expect(item.querySelector(':scope > .row-title > p + .right-meta')?.textContent).toBeTruthy()
     }
