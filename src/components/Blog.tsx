@@ -33,10 +33,28 @@ function Blog() {
         </a>
         <p className={styles.blogName}>인성의 개발 공부 노트</p>
         <p className={styles.blogDesc}>
-          2021년부터 Kotlin, Android, CS와 알고리즘을 공부하며 <strong className={styles.emphasis}>220개 이상의 글</strong> 작성
+          2021년부터 Kotlin, Android, CS와 알고리즘을 공부하며 <strong className={styles.emphasis}>300개 이상의 글</strong> 작성
         </p>
         <p className={styles.blogDesc}>
           Compose 렌더링과 리컴포지션, MVVM과 MVI, 네트워크 및 직렬화 라이브러리의 학습과 비교 내용 기록
+        </p>
+        <p className={styles.blogDesc}>
+          <a
+            href="https://superohinsung.tistory.com/category/Programmers"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.topicLink}
+          >
+            프로그래머스 Java 문제 풀이
+          </a>에서 접근 과정과 구현을 설명하고,{' '}
+          <a
+            href="https://superohinsung.tistory.com/category/AI%20%26%20Agent"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.topicLink}
+          >
+            LLM과 AI 에이전트
+          </a>의 기본 개념과 동작 원리도 정리
         </p>
       </div>
       <div className={styles.seriesGrid}>

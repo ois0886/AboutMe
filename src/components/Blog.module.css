@@ -38,6 +38,12 @@
   margin-top: 16px;
 }
 
+.topicLink {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .emphasis {
   color: var(--color-text);
   font-weight: 650;
