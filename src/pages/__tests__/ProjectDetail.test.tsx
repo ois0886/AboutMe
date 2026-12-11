@@ -2,7 +2,6 @@ import { fireEvent, render, screen, within } from '@testing-library/react'
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom'
 import ProjectDetail from '../ProjectDetail'
 import projects from '../../data/projects'
-import { plainText } from '../../utils/richText'
 
 function renderProjectDetail(id: string) {
   return render(
@@ -241,25 +240,6 @@ describe('ProjectDetail', () => {
       .toBeInTheDocument()
     expect(screen.getByRole('img', { name: /6개 API/ }))
       .toHaveAttribute('src', 'screenshot/more-parallel-api-visual.png')
-  })
-
-  it('주점부리는 진행 중인 프로젝트의 기본 정보, GitHub 링크와 개요를 표시한다', () => {
-    renderProjectDetail('pubburi')
-    const project = projects.find((item) => item.id === 'pubburi')!
-
-    expect(
-      screen.getByRole('heading', { level: 1, name: '주점부리 - Backend & Frontend' }),
-    ).toBeInTheDocument()
-    expect(screen.getByText('2026.10.31 ~ 진행 중')).toBeInTheDocument()
-    expect(screen.getByText('Backend & Frontend 개발')).toBeInTheDocument()
-    expect(screen.queryByText('팀 구성')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent))
-      .toEqual(['프로젝트 개요', '링크'])
-    const overview = screen.getByRole('heading', { name: '프로젝트 개요' }).closest('section')!
-    expect(within(overview).getAllByRole('listitem').map((item) => item.textContent))
-      .toEqual(project.details.map(plainText))
-    expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/Pubburi')
-    expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
   it('Dear My Diary는 모델 통합과 입력 구성, 감정 후처리를 설명하고 비공개 링크를 숨긴다', () => {

@@ -56,22 +56,6 @@ describe('projects 데이터 무결성', () => {
     expect(project.period).toBe(period)
   })
 
-  it('주점부리는 현재 조직 기준의 기본 정보, 개요와 GitHub 링크를 보관한다', () => {
-    const project = projects.find((item) => item.id === 'pubburi')!
-
-    expect(project.period).toBe('2026.10.31 ~ 진행 중')
-    expect(project.team).toBeUndefined()
-    expect(project.thumbnail).toBe('screenshot/pubburi-logo.webp')
-    expect(project.tech).toEqual(['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript'])
-    expect(project.details).toHaveLength(1)
-    expect(project.links).toEqual([{ label: 'GitHub', url: 'https://github.com/Pubburi' }])
-    for (const items of [project.cardSummary.achievements, project.features, project.contributions,
-      project.problemSolvings, project.insights, project.achievements, project.retrospective,
-      project.screenshots]) {
-      expect(items).toEqual([])
-    }
-  })
-
   it('한길졸업은 공개 저장소, 시연 영상과 설명이 있는 화면 6장을 제공한다', () => {
     const project = projects.find((item) => item.id === 'hangil')!
     expect(project.thumbnail).toBe('screenshot/hangil-pleos-next-practice-saved.png')
@@ -95,8 +79,8 @@ describe('projects 데이터 무결성', () => {
     }
   })
 
-  it('주점부리를 제외한 프로젝트에는 스크린샷이 있다', () => {
-    projects.filter((project) => project.id !== 'pubburi').forEach((project) => {
+  it('모든 프로젝트에 스크린샷이 있다', () => {
+    projects.forEach((project) => {
       expect(project.screenshots.length).toBeGreaterThan(0)
     })
   })

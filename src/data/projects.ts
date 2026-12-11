@@ -601,32 +601,6 @@ const projects: Project[] = [
     screenshotColumns: 3,
   },
   {
-    id: 'pubburi',
-    title: '주점부리 - Backend & Frontend',
-    description: '취향에 맞는 주류를 찾고, 비교하고, 후기를 남길 수 있는 웹 서비스입니다.',
-    cardSummary: {
-      description: '취향에 맞는 주류를 탐색하고 비교할 수 있는 웹 서비스',
-      achievements: [],
-    },
-    thumbnail: 'screenshot/pubburi-logo.webp',
-    tech: ['Java', 'Spring Boot', 'PostgreSQL', 'React', 'TypeScript'],
-    period: '2026.10.31 ~ 진행 중',
-    role: 'Backend & Frontend 개발',
-    details: [
-      'Spring Boot 백엔드와 React 웹을 연동해 주종, 가격, 도수, 맛과 향으로 주류를 검색하고, 상품을 비교하거나 찜하고 후기를 남길 수 있도록 했습니다.',
-    ],
-    features: [],
-    contributions: [],
-    problemSolvings: [],
-    insights: [],
-    achievements: [],
-    retrospective: [],
-    links: [
-      { label: 'GitHub', url: 'https://github.com/Pubburi' },
-    ],
-    screenshots: [],
-  },
-  {
     id: 'quiz-cafe',
     title: 'Quiz Cafe - Android',
     description:
